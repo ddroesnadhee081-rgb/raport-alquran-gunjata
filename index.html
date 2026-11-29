@@ -89,6 +89,11 @@
         }
 
         /* ATURAN CETAK RAPORT (PAS 1 LEMBAR A4) */
+        #raport-pdf-area,
+        #raport-pdf-area * {
+            font-family: 'Times New Roman', Times, serif !important;
+        }
+
         #raport-pdf-area {
             -webkit-font-smoothing: antialiased;
             text-rendering: optimizeLegibility;
@@ -100,6 +105,11 @@
         #rap-kop-area,
         #rap-kop-area * {
             color: #065f46 !important;
+        }
+
+        .rap-kop-area h2,
+        .rap-kop-area h1 {
+            color: #000000 !important;
         }
 
         #rap-isi-laporan,
@@ -1634,19 +1644,19 @@
                                             <div
                                                 class="rap-logo-kop w-[62px] h-[62px] shrink-0 flex items-center justify-center text-emerald-800">
                                             </div>
-                                            <div class="flex-1 text-center font-serif text-emerald-900">
+                                            <div class="flex-1 text-center font-serif text-black">
                                                 <h2
                                                     style="font-size: 11.5pt !important; font-weight: bold; margin: 0; letter-spacing: 0.5px;">
                                                     YAYASAN GUNUNG JATI</h2>
                                                 <h1 style="font-size: 13pt !important; margin: 0;"
                                                     class="font-black tracking-wide leading-tight mt-0.5">SMP GUNUNG
                                                     JATI KOTA TANGERANG</h1>
-                                                <p class="text-[8.5pt] text-slate-800 leading-tight font-sans mt-0.5">
+                                                <p class="text-[8.5pt] text-black leading-tight mt-0.5">
                                                     Jl. Besi Raya Kav. No.1 Perumnas II - Kota Tangerang Telp. (021) 591
                                                     9997</p>
-                                                <p class="text-[8.5pt] text-slate-800 leading-tight font-sans">E-Mail:
+                                                <p class="text-[8.5pt] text-black leading-tight">E-Mail:
                                                     smpgunjata@gmail.com, NPSN: 20606713 | <strong
-                                                        class="text-emerald-800">Terakreditasi: A</strong></p>
+                                                        class="text-black">Terakreditasi: A</strong></p>
                                             </div>
                                         </div>
                                         <div class="h-[2px] bg-emerald-900 w-full mb-0.5"></div>
