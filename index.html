@@ -92,6 +92,7 @@
         #raport-pdf-area,
         #raport-pdf-area * {
             font-family: 'Times New Roman', Times, serif !important;
+            color: #000000 !important;
         }
 
         #raport-pdf-area {
@@ -102,9 +103,11 @@
             line-height: 1.35;
         }
 
+        .rap-kop-area,
+        .rap-kop-area *,
         #rap-kop-area,
         #rap-kop-area * {
-            color: #065f46 !important;
+            color: #000000 !important;
         }
 
         .rap-kop-area h2,
@@ -1663,8 +1666,8 @@
 
                     <!-- TEMPLATE RAPORT (Hidden) -->
                     <template id="raport-page-template">
-                        <div class="raport-page w-[210mm] bg-white text-slate-900 shadow-xl relative"
-                            style="padding: 8mm 12mm; box-sizing: border-box; min-height: 296mm; max-height: 296mm; height: 296mm; overflow: hidden; page-break-inside: avoid; break-inside: avoid;">
+                        <div class="raport-page w-[210mm] bg-white text-black shadow-xl relative"
+                            style="padding: 8mm 12mm; box-sizing: border-box; min-height: 296mm; max-height: 296mm; height: 296mm; overflow: hidden; page-break-inside: avoid; break-inside: avoid; color: #000000;">
                             <div class="rap-inner-container relative z-10 w-full flex flex-col justify-start"
                                 style="box-sizing: border-box;">
                                 <div>
@@ -1672,7 +1675,7 @@
                                     <div class="rap-kop-area">
                                         <div class="flex items-center gap-3.5 pb-1.5">
                                             <div
-                                                class="rap-logo-kop w-[62px] h-[62px] shrink-0 flex items-center justify-center text-emerald-800">
+                                                class="rap-logo-kop w-[62px] h-[62px] shrink-0 flex items-center justify-center text-black">
                                             </div>
                                             <div class="flex-1 text-center font-serif text-black">
                                                 <h2
@@ -1689,8 +1692,8 @@
                                                         class="text-black">Terakreditasi: A</strong></p>
                                             </div>
                                         </div>
-                                        <div class="h-[2px] bg-emerald-900 w-full mb-0.5"></div>
-                                        <div class="h-[0.8px] bg-emerald-900 w-full mb-2"></div>
+                                        <div class="h-[2px] bg-black w-full mb-0.5"></div>
+                                        <div class="h-[0.8px] bg-black w-full mb-2"></div>
                                     </div>
 
                                     <!-- ISI RAPORT -->
