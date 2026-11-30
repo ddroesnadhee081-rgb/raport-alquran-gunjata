@@ -88,11 +88,919 @@
             pointer-events: auto !important;
         }
 
-        /* ATURAN CETAK RAPORT (PAS 1 LEMBAR A4) */
-        #raport-pdf-area,
-        #raport-pdf-area * {
-            font-family: 'Times New Roman', Times, serif !important;
+        /* Font Arial 16px dari Biodata (Nama Siswa) sampai Kepala Sekolah & seluruh isi tabel (kecuali KOP & judul laporan) */
+        .rap-biodata-area,
+        .rap-biodata-area *,
+        .rap-nilai-section,
+        .rap-nilai-section *,
+        .rap-ttd-area,
+        .rap-ttd-area *,
+        #raport-pdf-area table,
+        #raport-pdf-area table thead,
+        #raport-pdf-area table tbody,
+        #raport-pdf-area table tr,
+        #raport-pdf-area table th,
+        #raport-pdf-area table td,
+        #raport-pdf-area table * {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
             color: #000000 !important;
+        }
+
+        /* Header identitas lanjutan khusus Halaman 2 agar ringkas, sejajar 1 baris & proporsional */
+        .rap-header-lanjutan,
+        .rap-header-lanjutan * {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 12px !important;
+            line-height: 1.3 !important;
+        }
+
+        .raport-page.rap-size-relaxed table.table-hafalan th,
+        .raport-page.rap-size-relaxed table.table-hafalan td,
+        .raport-page.rap-relaxed table.table-hafalan th,
+        .raport-page.rap-relaxed table.table-hafalan td {
+            padding: 3.5px 8px !important;
+            font-size: 16px !important;
+            line-height: 1.2 !important;
+        }
+
+        .raport-page.rap-size-relaxed table.table-nilai thead,
+        .raport-page.rap-relaxed table.table-nilai thead {
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-relaxed .table-identitas td,
+        .raport-page.rap-relaxed .table-identitas td {
+            padding: 2.5px 0 !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-relaxed .rap-section-box,
+        .raport-page.rap-relaxed .rap-section-box {
+            margin-bottom: 10px !important;
+        }
+
+        .raport-page.rap-size-relaxed .rap-section-title,
+        .raport-page.rap-relaxed .rap-section-title {
+            font-size: 16px !important;
+            margin-bottom: 4px !important;
+        }
+
+        .raport-page.rap-size-relaxed .rap-catatan-teks,
+        .raport-page.rap-relaxed .rap-catatan-teks {
+            min-height: 46px !important;
+            height: auto !important;
+            padding: 5.5px 9px !important;
+            font-size: 16px !important;
+            line-height: 1.35 !important;
+        }
+
+        .raport-page.rap-size-relaxed .rap-ttd-area,
+        .raport-page.rap-relaxed .rap-ttd-area {
+            margin-top: 22px !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-relaxed .rap-ttd-space,
+        .raport-page.rap-relaxed .rap-ttd-space {
+            margin-top: 42px !important;
+        }
+
+        .raport-page.rap-size-relaxed .rap-ttd-row2,
+        .raport-page.rap-relaxed .rap-ttd-row2 {
+            margin-top: 16px !important;
+        }
+
+        /* 3. Mode Normal / Sedang */
+        .raport-page.rap-size-normal table.table-nilai th,
+        .raport-page.rap-size-normal table.table-nilai td,
+        .raport-page.rap-normal table.table-nilai th,
+        .raport-page.rap-normal table.table-nilai td {
+            padding: 4px 8px !important;
+            font-size: 16px !important;
+            line-height: 1.25 !important;
+        }
+
+        .raport-page.rap-size-normal table.table-hafalan th,
+        .raport-page.rap-size-normal table.table-hafalan td,
+        .raport-page.rap-normal table.table-hafalan th,
+        .raport-page.rap-normal table.table-hafalan td {
+            padding: 2.5px 7px !important;
+            font-size: 16px !important;
+            line-height: 1.18 !important;
+        }
+
+        .raport-page.rap-size-normal table.table-nilai thead,
+        .raport-page.rap-normal table.table-nilai thead {
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-normal .table-identitas td,
+        .raport-page.rap-normal .table-identitas td {
+            padding: 2px 0 !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-section-box,
+        .raport-page.rap-normal .rap-section-box {
+            margin-bottom: 8px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-section-title,
+        .raport-page.rap-normal .rap-section-title {
+            font-size: 16px !important;
+            margin-bottom: 3.5px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-catatan-teks,
+        .raport-page.rap-normal .rap-catatan-teks {
+            min-height: 34px !important;
+            height: auto !important;
+            padding: 4px 8px !important;
+            font-size: 16px !important;
+            line-height: 1.3 !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-area,
+        .raport-page.rap-normal .rap-ttd-area {
+            margin-top: 18px !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-space,
+        .raport-page.rap-normal .rap-ttd-space {
+            margin-top: 36px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-row2,
+        .raport-page.rap-normal .rap-ttd-row2 {
+            margin-top: 12px !important;
+        }
+
+        /* 4. Mode Padat / Penuh */
+        .raport-page.rap-size-compact table.table-nilai th,
+        .raport-page.rap-size-compact table.table-nilai td,
+        .raport-page.rap-compact table.table-nilai th,
+        .raport-page.rap-compact table.table-nilai td {
+            padding: 3px 6px !important;
+            font-size: 16px !important;
+            line-height: 1.2 !important;
+        }
+
+        .raport-page.rap-size-compact table.table-hafalan th,
+        .raport-page.rap-size-compact table.table-hafalan td,
+        .raport-page.rap-compact table.table-hafalan th,
+        .raport-page.rap-compact table.table-hafalan td {
+            padding: 2px 6px !important;
+            font-size: 16px !important;
+            line-height: 1.15 !important;
+        }
+
+        .raport-page.rap-size-compact table.table-nilai thead,
+        .raport-page.rap-compact table.table-nilai thead {
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-compact .table-identitas td,
+        .raport-page.rap-compact .table-identitas td {
+            padding: 1.5px 0 !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-section-box,
+        .raport-page.rap-compact .rap-section-box {
+            margin-bottom: 5px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-section-title,
+        .raport-page.rap-compact .rap-section-title {
+            font-size: 16px !important;
+            margin-bottom: 2.5px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-catatan-teks,
+        .raport-page.rap-compact .rap-catatan-teks {
+            min-height: 24px !important;
+            height: auto !important;
+            padding: 2.5px 6px !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-area,
+        .raport-page.rap-compact .rap-ttd-area {
+            margin-top: 12px !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-space,
+        .raport-page.rap-compact .rap-ttd-space {
+            margin-top: 28px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-row2,
+        .raport-page.rap-compact .rap-ttd-row2 {
+            margin-top: 9px !important;
+        }
+
+        /* 5. Mode Sangat Padat */
+        .raport-page.rap-size-extra-compact table.table-nilai th,
+        .raport-page.rap-size-extra-compact table.table-nilai td,
+        .raport-page.rap-compact-extra table.table-nilai th,
+        .raport-page.rap-compact-extra table.table-nilai td {
+            padding: 1.5px 4px !important;
+            font-size: 16px !important;
+            line-height: 1.15 !important;
+        }
+
+        .raport-page.rap-size-extra-compact table.table-hafalan th,
+        .raport-page.rap-size-extra-compact table.table-hafalan td,
+        .raport-page.rap-compact-extra table.table-hafalan th,
+        .raport-page.rap-compact-extra table.table-hafalan td {
+            padding: 1px 4px !important;
+            font-size: 16px !important;
+            line-height: 1.1 !important;
+        }
+
+        .raport-page.rap-size-extra-compact table.table-nilai thead,
+        .raport-page.rap-compact-extra table.table-nilai thead {
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .table-identitas td,
+        .raport-page.rap-compact-extra .table-identitas td {
+            padding: 1px 0 !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-section-box,
+        .raport-page.rap-compact-extra .rap-section-box {
+            margin-bottom: 3px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-section-title,
+        .raport-page.rap-compact-extra .rap-section-title {
+            font-size: 16px !important;
+            margin-bottom: 2px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-catatan-teks,
+        .raport-page.rap-compact-extra .rap-catatan-teks {
+            min-height: 18px !important;
+            height: auto !important;
+            padding: 1.5px 4px !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-ttd-area,
+        .raport-page.rap-compact-extra .rap-ttd-area {
+            margin-top: 10px !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-ttd-space,
+        .raport-page.rap-compact-extra .rap-ttd-space {
+            margin-top: 24px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-ttd-row2,
+        .raport-page.rap-compact-extra .rap-ttd-row2 {
+            margin-top: 8px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-kop-area .flex,
+        .raport-page.rap-compact-extra .rap-kop-area .flex {
+            padding-bottom: 2px !important;
+        }
+
+        /* 6. Mode Ultra Padat */
+        .raport-page.rap-size-ultra-compact table.table-nilai th,
+        .raport-page.rap-size-ultra-compact table.table-nilai td {
+            padding: 1px 3px !important;
+            font-size: 16px !important;
+            line-height: 1.1 !important;
+        }
+
+        .raport-page.rap-size-ultra-compact table.table-hafalan th,
+        .raport-page.rap-size-ultra-compact table.table-hafalan td {
+            padding: 0.5px 3px !important;
+            font-size: 16px !important;
+            line-height: 1.05 !important;
+        }
+
+        .raport-page.rap-size-ultra-compact table.table-nilai thead {
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .table-identitas td {
+            padding: 0.5px 0 !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-section-box {
+            margin-bottom: 2px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-section-title {
+            font-size: 16px !important;
+            margin-bottom: 1.5px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-catatan-teks {
+            min-height: 14px !important;
+            height: auto !important;
+            padding: 1px 3px !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-ttd-area {
+            margin-top: 8px !important;
+            font-size: 16px !important;
+        }
+
+        /* Pengaturan khusus tinggi baris Tabel B. Hafalan agar ringkas */
+        table.table-hafalan th,
+        table.table-hafalan td {
+            padding: 4.5px 6px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.3 !important;
+        }
+
+        .raport-page.rap-size-normal table.table-hafalan th,
+        .raport-page.rap-size-normal table.table-hafalan td,
+        .raport-page.rap-normal table.table-hafalan th,
+        .raport-page.rap-normal table.table-hafalan td {
+            padding: 3px 7px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.18 !important;
+        }
+
+        .raport-page.rap-size-normal table.table-nilai thead,
+        .raport-page.rap-normal table.table-nilai thead {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-normal .table-identitas td,
+        .raport-page.rap-normal .table-identitas td {
+            padding: 2px 0 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-section-box,
+        .raport-page.rap-normal .rap-section-box {
+            margin-bottom: 8px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-section-title,
+        .raport-page.rap-normal .rap-section-title {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            margin-bottom: 4px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-catatan-teks,
+        .raport-page.rap-normal .rap-catatan-teks {
+            min-height: 36px !important;
+            height: auto !important;
+            padding: 4px 8px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.35 !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-area,
+        .raport-page.rap-normal .rap-ttd-area {
+            margin-top: 20px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-space,
+        .raport-page.rap-normal .rap-ttd-space {
+            margin-top: 38px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-row2,
+        .raport-page.rap-normal .rap-ttd-row2 {
+            margin-top: 14px !important;
+        }
+
+        /* 4. Mode Padat / Penuh */
+        .raport-page.rap-size-compact table.table-nilai th,
+        .raport-page.rap-size-compact table.table-nilai td,
+        .raport-page.rap-compact table.table-nilai th,
+        .raport-page.rap-compact table.table-nilai td {
+            padding: 3px 6px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.25 !important;
+        }
+
+        .raport-page.rap-size-compact table.table-hafalan th,
+        .raport-page.rap-size-compact table.table-hafalan td,
+        .raport-page.rap-compact table.table-hafalan th,
+        .raport-page.rap-compact table.table-hafalan td {
+            padding: 2px 6px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.15 !important;
+        }
+
+        .raport-page.rap-size-compact table.table-nilai thead,
+        .raport-page.rap-compact table.table-nilai thead {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-compact .table-identitas td,
+        .raport-page.rap-compact .table-identitas td {
+            padding: 1.5px 0 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-section-box,
+        .raport-page.rap-compact .rap-section-box {
+            margin-bottom: 5px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-section-title,
+        .raport-page.rap-compact .rap-section-title {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            margin-bottom: 3px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-catatan-teks,
+        .raport-page.rap-compact .rap-catatan-teks {
+            min-height: 24px !important;
+            height: auto !important;
+            padding: 2.5px 6px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-area,
+        .raport-page.rap-compact .rap-ttd-area {
+            margin-top: 14px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-space,
+        .raport-page.rap-compact .rap-ttd-space {
+            margin-top: 30px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-row2,
+        .raport-page.rap-compact .rap-ttd-row2 {
+            margin-top: 10px !important;
+        }
+
+        /* 5. Mode Sangat Padat */
+        .raport-page.rap-size-extra-compact table.table-nilai th,
+        .raport-page.rap-size-extra-compact table.table-nilai td,
+        .raport-page.rap-compact-extra table.table-nilai th,
+        .raport-page.rap-compact-extra table.table-nilai td {
+            padding: 1.5px 4px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.15 !important;
+        }
+
+        .raport-page.rap-size-extra-compact table.table-hafalan th,
+        .raport-page.rap-size-extra-compact table.table-hafalan td,
+        .raport-page.rap-compact-extra table.table-hafalan th,
+        .raport-page.rap-compact-extra table.table-hafalan td {
+            padding: 1px 4px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.1 !important;
+        }
+
+        .raport-page.rap-size-extra-compact table.table-nilai thead,
+        .raport-page.rap-compact-extra table.table-nilai thead {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .table-identitas td,
+        .raport-page.rap-compact-extra .table-identitas td {
+            padding: 1px 0 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-section-box,
+        .raport-page.rap-compact-extra .rap-section-box {
+            margin-bottom: 3px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-section-title,
+        .raport-page.rap-compact-extra .rap-section-title {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            margin-bottom: 2px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-catatan-teks,
+        .raport-page.rap-compact-extra .rap-catatan-teks {
+            min-height: 18px !important;
+            height: auto !important;
+            padding: 1.5px 4px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-ttd-area,
+        .raport-page.rap-compact-extra .rap-ttd-area {
+            margin-top: 10px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-ttd-space,
+        .raport-page.rap-compact-extra .rap-ttd-space {
+            margin-top: 24px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-ttd-row2,
+        .raport-page.rap-compact-extra .rap-ttd-row2 {
+            margin-top: 8px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-kop-area .flex,
+        .raport-page.rap-compact-extra .rap-kop-area .flex {
+            padding-bottom: 2px !important;
+        }
+
+        /* 6. Mode Ultra Padat */
+        .raport-page.rap-size-ultra-compact table.table-nilai th,
+        .raport-page.rap-size-ultra-compact table.table-nilai td {
+            padding: 1px 3px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.1 !important;
+        }
+
+        .raport-page.rap-size-ultra-compact table.table-hafalan th,
+        .raport-page.rap-size-ultra-compact table.table-hafalan td {
+            padding: 0.5px 3px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.05 !important;
+        }
+
+        .raport-page.rap-size-ultra-compact table.table-nilai thead {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .table-identitas td {
+            padding: 0.5px 0 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-section-box {
+            margin-bottom: 2px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-section-title {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            margin-bottom: 1.5px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-catatan-teks {
+            min-height: 14px !important;
+            height: auto !important;
+            padding: 1px 3px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-ttd-area {
+            margin-top: 8px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+        }
+
+        /* Pengaturan khusus tinggi baris Tabel B. Hafalan agar ringkas */
+        table.table-hafalan th,
+        table.table-hafalan td {
+            padding: 2.5px 6px !important;
+            line-height: 1.15 !important;
+        }
+
+        table.table-identitas td {
+            border: none !important;
+            padding: 2px 0 !important;
+            font-size: 16px !important;
+        }
+
+        /* Auto-shifting & Fleksibilitas Tanda Tangan & Tabel Adaptif */
+        .rap-inner-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .rap-ttd-area {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            font-size: 16px !important;
+            width: 100%;
+            margin-top: 22px;
+            transition: all 0.2s ease;
+        }
+
+        /* 1. Mode Sangat Luas */
+        .raport-page.rap-size-spacious table.table-nilai th,
+        .raport-page.rap-size-spacious table.table-nilai td {
+            padding: 8px 12px !important;
+            font-size: 16px !important;
+            line-height: 1.4 !important;
+        }
+
+        .raport-page.rap-size-spacious table.table-hafalan th,
+        .raport-page.rap-size-spacious table.table-hafalan td {
+            padding: 6.5px 9px !important;
+            font-size: 16px !important;
+            line-height: 1.35 !important;
+        }
+
+        .raport-page.rap-size-relaxed table.table-hafalan th,
+        .raport-page.rap-size-relaxed table.table-hafalan td,
+        .raport-page.rap-relaxed table.table-hafalan th,
+        .raport-page.rap-relaxed table.table-hafalan td {
+            padding: 5.5px 8px !important;
+            font-size: 16px !important;
+            line-height: 1.3 !important;
+        }
+
+        .raport-page.rap-size-normal table.table-hafalan th,
+        .raport-page.rap-size-normal table.table-hafalan td,
+        .raport-page.rap-normal table.table-hafalan th,
+        .raport-page.rap-normal table.table-hafalan td {
+            padding: 4.5px 7px !important;
+            font-size: 16px !important;
+            line-height: 1.28 !important;
+        }
+
+        .raport-page.rap-size-normal table.table-nilai thead,
+        .raport-page.rap-normal table.table-nilai thead {
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-normal .table-identitas td,
+        .raport-page.rap-normal .table-identitas td {
+            padding: 2px 0 !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-section-box,
+        .raport-page.rap-normal .rap-section-box {
+            margin-bottom: 8px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-section-title,
+        .raport-page.rap-normal .rap-section-title {
+            font-size: 16px !important;
+            margin-bottom: 4px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-catatan-teks,
+        .raport-page.rap-normal .rap-catatan-teks {
+            min-height: 36px !important;
+            height: auto !important;
+            padding: 4px 8px !important;
+            font-size: 16px !important;
+            line-height: 1.35 !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-area,
+        .raport-page.rap-normal .rap-ttd-area {
+            margin-top: 20px !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-space,
+        .raport-page.rap-normal .rap-ttd-space {
+            margin-top: 38px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-row2,
+        .raport-page.rap-normal .rap-ttd-row2 {
+            margin-top: 14px !important;
+        }
+
+        /* 4. Mode Padat / Penuh */
+        .raport-page.rap-size-compact table.table-nilai th,
+        .raport-page.rap-size-compact table.table-nilai td,
+        .raport-page.rap-compact table.table-nilai th,
+        .raport-page.rap-compact table.table-nilai td {
+            padding: 3px 6px !important;
+            font-size: 16px !important;
+            line-height: 1.25 !important;
+        }
+
+        .raport-page.rap-size-compact table.table-hafalan th,
+        .raport-page.rap-size-compact table.table-hafalan td,
+        .raport-page.rap-compact table.table-hafalan th,
+        .raport-page.rap-compact table.table-hafalan td {
+            padding: 3.5px 6px !important;
+            font-size: 16px !important;
+            line-height: 1.22 !important;
+        }
+
+        .raport-page.rap-size-compact table.table-nilai thead,
+        .raport-page.rap-compact table.table-nilai thead {
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-compact .table-identitas td,
+        .raport-page.rap-compact .table-identitas td {
+            padding: 1.5px 0 !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-section-box,
+        .raport-page.rap-compact .rap-section-box {
+            margin-bottom: 5px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-section-title,
+        .raport-page.rap-compact .rap-section-title {
+            font-size: 16px !important;
+            margin-bottom: 3px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-catatan-teks,
+        .raport-page.rap-compact .rap-catatan-teks {
+            min-height: 24px !important;
+            height: auto !important;
+            padding: 2.5px 6px !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-area,
+        .raport-page.rap-compact .rap-ttd-area {
+            margin-top: 14px !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-space,
+        .raport-page.rap-compact .rap-ttd-space {
+            margin-top: 30px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-row2,
+        .raport-page.rap-compact .rap-ttd-row2 {
+            margin-top: 10px !important;
+        }
+
+        /* 5. Mode Sangat Padat */
+        .raport-page.rap-size-extra-compact table.table-nilai th,
+        .raport-page.rap-size-extra-compact table.table-nilai td,
+        .raport-page.rap-compact-extra table.table-nilai th,
+        .raport-page.rap-compact-extra table.table-nilai td {
+            padding: 1.5px 4px !important;
+            font-size: 16px !important;
+            line-height: 1.15 !important;
+        }
+
+        .raport-page.rap-size-extra-compact table.table-hafalan th,
+        .raport-page.rap-size-extra-compact table.table-hafalan td,
+        .raport-page.rap-compact-extra table.table-hafalan th,
+        .raport-page.rap-compact-extra table.table-hafalan td {
+            padding: 2.5px 4px !important;
+            font-size: 16px !important;
+            line-height: 1.18 !important;
+        }
+        /* Pengaturan khusus tinggi baris Tabel B. Hafalan agar ringkas */
+        table.table-hafalan th,
+        table.table-hafalan td {
+            padding: 4.5px 6px !important;
+            line-height: 1.28 !important;
+        }
+        .raport-page.rap-size-spacious table.table-hafalan th,
+        .raport-page.rap-size-spacious table.table-hafalan td {
+            padding: 6.5px 10px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.35 !important;
+        }
+        .raport-page.rap-size-relaxed table.table-hafalan th,
+        .raport-page.rap-size-relaxed table.table-hafalan td,
+        .raport-page.rap-relaxed table.table-hafalan th,
+        .raport-page.rap-relaxed table.table-hafalan td {
+            padding: 5.5px 8px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.3 !important;
+        }
+        .raport-page.rap-size-normal table.table-hafalan th,
+        .raport-page.rap-size-normal table.table-hafalan td,
+        .raport-page.rap-normal table.table-hafalan th,
+        .raport-page.rap-normal table.table-hafalan td {
+            padding: 4.5px 7px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.28 !important;
+        }
+        .raport-page.rap-size-compact table.table-hafalan th,
+        .raport-page.rap-size-compact table.table-hafalan td,
+        .raport-page.rap-compact table.table-hafalan th,
+        .raport-page.rap-compact table.table-hafalan td {
+            padding: 3.5px 6px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.22 !important;
+        }
+        .raport-page.rap-size-extra-compact table.table-hafalan th,
+        .raport-page.rap-size-extra-compact table.table-hafalan td,
+        .raport-page.rap-compact-extra table.table-hafalan th,
+        .raport-page.rap-compact-extra table.table-hafalan td {
+            padding: 2.5px 4px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 16px !important;
+            line-height: 1.18 !important;
+        }
+        /* Pengaturan khusus tinggi baris Tabel B. Hafalan agar ringkas */
+        table.table-hafalan th,
+        table.table-hafalan td {
+            padding: 4.5px 6px !important;
+            line-height: 1.28 !important;
+        }
+        .raport-page.rap-size-spacious table.table-hafalan th,
+        .raport-page.rap-size-spacious table.table-hafalan td {
+            padding: 6.5px 10px !important;
+            font-size: 16px !important;
+            line-height: 1.35 !important;
+        }
+        .raport-page.rap-size-relaxed table.table-hafalan th,
+        .raport-page.rap-size-relaxed table.table-hafalan td,
+        .raport-page.rap-relaxed table.table-hafalan th,
+        .raport-page.rap-relaxed table.table-hafalan td {
+            padding: 5.5px 8px !important;
+            font-size: 16px !important;
+            line-height: 1.3 !important;
+        }
+        .raport-page.rap-size-normal table.table-hafalan th,
+        .raport-page.rap-size-normal table.table-hafalan td,
+        .raport-page.rap-normal table.table-hafalan th,
+        .raport-page.rap-normal table.table-hafalan td {
+            padding: 4.5px 7px !important;
+            font-size: 16px !important;
+            line-height: 1.28 !important;
+        }
+        .raport-page.rap-size-compact table.table-hafalan th,
+        .raport-page.rap-size-compact table.table-hafalan td,
+        .raport-page.rap-compact table.table-hafalan th,
+        .raport-page.rap-compact table.table-hafalan td {
+            padding: 3.5px 6px !important;
+            font-size: 16px !important;
+            line-height: 1.22 !important;
+        }
+        .raport-page.rap-size-extra-compact table.table-hafalan th,
+        .raport-page.rap-size-extra-compact table.table-hafalan td,
+        .raport-page.rap-compact-extra table.table-hafalan th,
+        .raport-page.rap-compact-extra table.table-hafalan td {
+            padding: 2.5px 4px !important;
+            font-size: 16px !important;
+            line-height: 1.18 !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .table-identitas td {
+            padding: 0.5px 0 !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-section-box {
+            margin-bottom: 2px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-section-title {
+            font-size: 16px !important;
+            margin-bottom: 1.5px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-catatan-teks {
+            min-height: 14px !important;
+            height: auto !important;
+            padding: 1px 3px !important;
+            font-size: 16px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-ttd-area {
+            margin-top: 8px !important;
+            font-size: 16px !important;
         }
 
         #raport-pdf-area {
@@ -123,32 +1031,40 @@
         table.table-nilai {
             border-collapse: collapse !important;
             width: 100%;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
         }
 
         table.table-nilai th,
         table.table-nilai td {
             border: 1px solid #000000 !important;
             padding: 5px 8px !important;
-            font-size: 9.5pt !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
             line-height: 1.35 !important;
         }
 
-        table.table-nilai thead {
+        table.table-nilai thead,
+        table.table-nilai thead th {
             background-color: #f8fafc !important;
-            font-size: 9.5pt !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
         }
 
         /* Pengaturan khusus tinggi baris Tabel B. Hafalan agar ringkas */
         table.table-hafalan th,
         table.table-hafalan td {
             padding: 2.5px 6px !important;
-            line-height: 1.15 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.2 !important;
         }
 
         table.table-identitas td {
             border: none !important;
             padding: 2px 0 !important;
-            font-size: 9.5pt !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
         }
 
         /* Auto-shifting & Fleksibilitas Tanda Tangan & Tabel Adaptif */
@@ -163,7 +1079,8 @@
         .rap-ttd-area {
             page-break-inside: avoid !important;
             break-inside: avoid !important;
-            font-size: 9pt !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
             width: 100%;
             margin-top: 22px;
             transition: all 0.2s ease;
@@ -172,55 +1089,55 @@
         /* 1. Mode Sangat Luas */
         .raport-page.rap-size-spacious table.table-nilai th,
         .raport-page.rap-size-spacious table.table-nilai td {
-            padding: 8px 12px !important;
-            font-size: 10.5pt !important;
-            line-height: 1.4 !important;
+            padding: 7px 10px !important;
+            font-size: 14px !important;
+            line-height: 1.35 !important;
         }
 
         .raport-page.rap-size-spacious table.table-hafalan th,
         .raport-page.rap-size-spacious table.table-hafalan td {
-            padding: 5px 10px !important;
-            font-size: 10pt !important;
+            padding: 4.5px 9px !important;
+            font-size: 14px !important;
             line-height: 1.25 !important;
         }
 
         .raport-page.rap-size-spacious table.table-nilai thead {
-            font-size: 10.5pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-spacious .table-identitas td {
-            padding: 3.5px 0 !important;
-            font-size: 10pt !important;
+            padding: 3px 0 !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-spacious .rap-section-box {
-            margin-bottom: 14px !important;
+            margin-bottom: 12px !important;
         }
 
         .raport-page.rap-size-spacious .rap-section-title {
-            font-size: 11pt !important;
-            margin-bottom: 6px !important;
+            font-size: 14px !important;
+            margin-bottom: 5px !important;
         }
 
         .raport-page.rap-size-spacious .rap-catatan-teks {
-            min-height: 68px !important;
+            min-height: 60px !important;
             height: auto !important;
-            padding: 8px 12px !important;
-            font-size: 10pt !important;
-            line-height: 1.45 !important;
+            padding: 7px 10px !important;
+            font-size: 14px !important;
+            line-height: 1.4 !important;
         }
 
         .raport-page.rap-size-spacious .rap-ttd-area {
-            margin-top: 30px !important;
-            font-size: 9.5pt !important;
+            margin-top: 26px !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-spacious .rap-ttd-space {
-            margin-top: 52px !important;
+            margin-top: 48px !important;
         }
 
         .raport-page.rap-size-spacious .rap-ttd-row2 {
-            margin-top: 22px !important;
+            margin-top: 20px !important;
         }
 
         /* 2. Mode Luas / Sedikit */
@@ -228,65 +1145,65 @@
         .raport-page.rap-size-relaxed table.table-nilai td,
         .raport-page.rap-relaxed table.table-nilai th,
         .raport-page.rap-relaxed table.table-nilai td {
-            padding: 6px 10px !important;
-            font-size: 10pt !important;
-            line-height: 1.35 !important;
+            padding: 5.5px 9px !important;
+            font-size: 14px !important;
+            line-height: 1.3 !important;
         }
 
         .raport-page.rap-size-relaxed table.table-hafalan th,
         .raport-page.rap-size-relaxed table.table-hafalan td,
         .raport-page.rap-relaxed table.table-hafalan th,
         .raport-page.rap-relaxed table.table-hafalan td {
-            padding: 4px 8px !important;
-            font-size: 9.5pt !important;
+            padding: 3.5px 8px !important;
+            font-size: 14px !important;
             line-height: 1.2 !important;
         }
 
         .raport-page.rap-size-relaxed table.table-nilai thead,
         .raport-page.rap-relaxed table.table-nilai thead {
-            font-size: 10pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-relaxed .table-identitas td,
         .raport-page.rap-relaxed .table-identitas td {
             padding: 2.5px 0 !important;
-            font-size: 9.5pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-relaxed .rap-section-box,
         .raport-page.rap-relaxed .rap-section-box {
-            margin-bottom: 11px !important;
+            margin-bottom: 10px !important;
         }
 
         .raport-page.rap-size-relaxed .rap-section-title,
         .raport-page.rap-relaxed .rap-section-title {
-            font-size: 10.5pt !important;
-            margin-bottom: 5px !important;
+            font-size: 14px !important;
+            margin-bottom: 4px !important;
         }
 
         .raport-page.rap-size-relaxed .rap-catatan-teks,
         .raport-page.rap-relaxed .rap-catatan-teks {
-            min-height: 50px !important;
+            min-height: 46px !important;
             height: auto !important;
-            padding: 6px 10px !important;
-            font-size: 9.5pt !important;
-            line-height: 1.4 !important;
+            padding: 5.5px 9px !important;
+            font-size: 14px !important;
+            line-height: 1.35 !important;
         }
 
         .raport-page.rap-size-relaxed .rap-ttd-area,
         .raport-page.rap-relaxed .rap-ttd-area {
-            margin-top: 26px !important;
-            font-size: 9.5pt !important;
+            margin-top: 22px !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-relaxed .rap-ttd-space,
         .raport-page.rap-relaxed .rap-ttd-space {
-            margin-top: 46px !important;
+            margin-top: 42px !important;
         }
 
         .raport-page.rap-size-relaxed .rap-ttd-row2,
         .raport-page.rap-relaxed .rap-ttd-row2 {
-            margin-top: 18px !important;
+            margin-top: 16px !important;
         }
 
         /* 3. Mode Normal / Sedang */
@@ -294,29 +1211,29 @@
         .raport-page.rap-size-normal table.table-nilai td,
         .raport-page.rap-normal table.table-nilai th,
         .raport-page.rap-normal table.table-nilai td {
-            padding: 4.5px 8px !important;
-            font-size: 9.5pt !important;
-            line-height: 1.3 !important;
+            padding: 4px 8px !important;
+            font-size: 14px !important;
+            line-height: 1.25 !important;
         }
 
         .raport-page.rap-size-normal table.table-hafalan th,
         .raport-page.rap-size-normal table.table-hafalan td,
         .raport-page.rap-normal table.table-hafalan th,
         .raport-page.rap-normal table.table-hafalan td {
-            padding: 3px 7px !important;
-            font-size: 9pt !important;
+            padding: 2.5px 7px !important;
+            font-size: 14px !important;
             line-height: 1.18 !important;
         }
 
         .raport-page.rap-size-normal table.table-nilai thead,
         .raport-page.rap-normal table.table-nilai thead {
-            font-size: 9.5pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-normal .table-identitas td,
         .raport-page.rap-normal .table-identitas td {
             padding: 2px 0 !important;
-            font-size: 9pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-normal .rap-section-box,
@@ -326,33 +1243,33 @@
 
         .raport-page.rap-size-normal .rap-section-title,
         .raport-page.rap-normal .rap-section-title {
-            font-size: 10pt !important;
-            margin-bottom: 4px !important;
+            font-size: 14px !important;
+            margin-bottom: 3.5px !important;
         }
 
         .raport-page.rap-size-normal .rap-catatan-teks,
         .raport-page.rap-normal .rap-catatan-teks {
-            min-height: 36px !important;
+            min-height: 34px !important;
             height: auto !important;
             padding: 4px 8px !important;
-            font-size: 9pt !important;
-            line-height: 1.35 !important;
+            font-size: 14px !important;
+            line-height: 1.3 !important;
         }
 
         .raport-page.rap-size-normal .rap-ttd-area,
         .raport-page.rap-normal .rap-ttd-area {
-            margin-top: 20px !important;
-            font-size: 9pt !important;
+            margin-top: 18px !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-normal .rap-ttd-space,
         .raport-page.rap-normal .rap-ttd-space {
-            margin-top: 38px !important;
+            margin-top: 36px !important;
         }
 
         .raport-page.rap-size-normal .rap-ttd-row2,
         .raport-page.rap-normal .rap-ttd-row2 {
-            margin-top: 14px !important;
+            margin-top: 12px !important;
         }
 
         /* 4. Mode Padat / Penuh */
@@ -361,8 +1278,8 @@
         .raport-page.rap-compact table.table-nilai th,
         .raport-page.rap-compact table.table-nilai td {
             padding: 3px 6px !important;
-            font-size: 8.5pt !important;
-            line-height: 1.25 !important;
+            font-size: 14px !important;
+            line-height: 1.2 !important;
         }
 
         .raport-page.rap-size-compact table.table-hafalan th,
@@ -370,19 +1287,19 @@
         .raport-page.rap-compact table.table-hafalan th,
         .raport-page.rap-compact table.table-hafalan td {
             padding: 2px 6px !important;
-            font-size: 8.5pt !important;
+            font-size: 14px !important;
             line-height: 1.15 !important;
         }
 
         .raport-page.rap-size-compact table.table-nilai thead,
         .raport-page.rap-compact table.table-nilai thead {
-            font-size: 8.5pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-compact .table-identitas td,
         .raport-page.rap-compact .table-identitas td {
             padding: 1.5px 0 !important;
-            font-size: 8.5pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-compact .rap-section-box,
@@ -392,8 +1309,8 @@
 
         .raport-page.rap-size-compact .rap-section-title,
         .raport-page.rap-compact .rap-section-title {
-            font-size: 9.5pt !important;
-            margin-bottom: 3px !important;
+            font-size: 14px !important;
+            margin-bottom: 2.5px !important;
         }
 
         .raport-page.rap-size-compact .rap-catatan-teks,
@@ -401,23 +1318,23 @@
             min-height: 24px !important;
             height: auto !important;
             padding: 2.5px 6px !important;
-            font-size: 8.5pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-compact .rap-ttd-area,
         .raport-page.rap-compact .rap-ttd-area {
-            margin-top: 14px !important;
-            font-size: 8.5pt !important;
+            margin-top: 12px !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-compact .rap-ttd-space,
         .raport-page.rap-compact .rap-ttd-space {
-            margin-top: 30px !important;
+            margin-top: 28px !important;
         }
 
         .raport-page.rap-size-compact .rap-ttd-row2,
         .raport-page.rap-compact .rap-ttd-row2 {
-            margin-top: 10px !important;
+            margin-top: 9px !important;
         }
 
         /* 5. Mode Sangat Padat */
@@ -426,7 +1343,7 @@
         .raport-page.rap-compact-extra table.table-nilai th,
         .raport-page.rap-compact-extra table.table-nilai td {
             padding: 1.5px 4px !important;
-            font-size: 8pt !important;
+            font-size: 14px !important;
             line-height: 1.15 !important;
         }
 
@@ -435,19 +1352,19 @@
         .raport-page.rap-compact-extra table.table-hafalan th,
         .raport-page.rap-compact-extra table.table-hafalan td {
             padding: 1px 4px !important;
-            font-size: 7.8pt !important;
+            font-size: 14px !important;
             line-height: 1.1 !important;
         }
 
         .raport-page.rap-size-extra-compact table.table-nilai thead,
         .raport-page.rap-compact-extra table.table-nilai thead {
-            font-size: 8pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-extra-compact .table-identitas td,
         .raport-page.rap-compact-extra .table-identitas td {
             padding: 1px 0 !important;
-            font-size: 8pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-extra-compact .rap-section-box,
@@ -457,7 +1374,7 @@
 
         .raport-page.rap-size-extra-compact .rap-section-title,
         .raport-page.rap-compact-extra .rap-section-title {
-            font-size: 9pt !important;
+            font-size: 14px !important;
             margin-bottom: 2px !important;
         }
 
@@ -466,13 +1383,13 @@
             min-height: 18px !important;
             height: auto !important;
             padding: 1.5px 4px !important;
-            font-size: 8pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-extra-compact .rap-ttd-area,
         .raport-page.rap-compact-extra .rap-ttd-area {
             margin-top: 10px !important;
-            font-size: 8pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-extra-compact .rap-ttd-space,
@@ -494,24 +1411,24 @@
         .raport-page.rap-size-ultra-compact table.table-nilai th,
         .raport-page.rap-size-ultra-compact table.table-nilai td {
             padding: 1px 3px !important;
-            font-size: 7.5pt !important;
+            font-size: 14px !important;
             line-height: 1.1 !important;
         }
 
         .raport-page.rap-size-ultra-compact table.table-hafalan th,
         .raport-page.rap-size-ultra-compact table.table-hafalan td {
             padding: 0.5px 3px !important;
-            font-size: 7.3pt !important;
+            font-size: 14px !important;
             line-height: 1.05 !important;
         }
 
         .raport-page.rap-size-ultra-compact table.table-nilai thead {
-            font-size: 7.5pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-ultra-compact .table-identitas td {
             padding: 0.5px 0 !important;
-            font-size: 7.5pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-ultra-compact .rap-section-box {
@@ -519,7 +1436,7 @@
         }
 
         .raport-page.rap-size-ultra-compact .rap-section-title {
-            font-size: 8.5pt !important;
+            font-size: 14px !important;
             margin-bottom: 1.5px !important;
         }
 
@@ -527,12 +1444,598 @@
             min-height: 14px !important;
             height: auto !important;
             padding: 1px 3px !important;
-            font-size: 7.5pt !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-ultra-compact .rap-ttd-area {
             margin-top: 8px !important;
-            font-size: 7.5pt !important;
+            font-size: 14px !important;
+        }
+
+        /* Pengaturan khusus tinggi baris Tabel B. Hafalan agar ringkas */
+        table.table-hafalan th,
+        table.table-hafalan td {
+            padding: 4.5px 6px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.3 !important;
+        }
+
+        .raport-page.rap-size-normal table.table-hafalan th,
+        .raport-page.rap-size-normal table.table-hafalan td,
+        .raport-page.rap-normal table.table-hafalan th,
+        .raport-page.rap-normal table.table-hafalan td {
+            padding: 3px 7px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.18 !important;
+        }
+
+        .raport-page.rap-size-normal table.table-nilai thead,
+        .raport-page.rap-normal table.table-nilai thead {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-normal .table-identitas td,
+        .raport-page.rap-normal .table-identitas td {
+            padding: 2px 0 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-section-box,
+        .raport-page.rap-normal .rap-section-box {
+            margin-bottom: 8px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-section-title,
+        .raport-page.rap-normal .rap-section-title {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            margin-bottom: 4px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-catatan-teks,
+        .raport-page.rap-normal .rap-catatan-teks {
+            min-height: 36px !important;
+            height: auto !important;
+            padding: 4px 8px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.35 !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-area,
+        .raport-page.rap-normal .rap-ttd-area {
+            margin-top: 20px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-space,
+        .raport-page.rap-normal .rap-ttd-space {
+            margin-top: 38px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-row2,
+        .raport-page.rap-normal .rap-ttd-row2 {
+            margin-top: 14px !important;
+        }
+
+        /* 4. Mode Padat / Penuh */
+        .raport-page.rap-size-compact table.table-nilai th,
+        .raport-page.rap-size-compact table.table-nilai td,
+        .raport-page.rap-compact table.table-nilai th,
+        .raport-page.rap-compact table.table-nilai td {
+            padding: 3px 6px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.25 !important;
+        }
+
+        .raport-page.rap-size-compact table.table-hafalan th,
+        .raport-page.rap-size-compact table.table-hafalan td,
+        .raport-page.rap-compact table.table-hafalan th,
+        .raport-page.rap-compact table.table-hafalan td {
+            padding: 2px 6px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.15 !important;
+        }
+
+        .raport-page.rap-size-compact table.table-nilai thead,
+        .raport-page.rap-compact table.table-nilai thead {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-compact .table-identitas td,
+        .raport-page.rap-compact .table-identitas td {
+            padding: 1.5px 0 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-section-box,
+        .raport-page.rap-compact .rap-section-box {
+            margin-bottom: 5px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-section-title,
+        .raport-page.rap-compact .rap-section-title {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            margin-bottom: 3px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-catatan-teks,
+        .raport-page.rap-compact .rap-catatan-teks {
+            min-height: 24px !important;
+            height: auto !important;
+            padding: 2.5px 6px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-area,
+        .raport-page.rap-compact .rap-ttd-area {
+            margin-top: 14px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-space,
+        .raport-page.rap-compact .rap-ttd-space {
+            margin-top: 30px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-row2,
+        .raport-page.rap-compact .rap-ttd-row2 {
+            margin-top: 10px !important;
+        }
+
+        /* 5. Mode Sangat Padat */
+        .raport-page.rap-size-extra-compact table.table-nilai th,
+        .raport-page.rap-size-extra-compact table.table-nilai td,
+        .raport-page.rap-compact-extra table.table-nilai th,
+        .raport-page.rap-compact-extra table.table-nilai td {
+            padding: 1.5px 4px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.15 !important;
+        }
+
+        .raport-page.rap-size-extra-compact table.table-hafalan th,
+        .raport-page.rap-size-extra-compact table.table-hafalan td,
+        .raport-page.rap-compact-extra table.table-hafalan th,
+        .raport-page.rap-compact-extra table.table-hafalan td {
+            padding: 1px 4px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.1 !important;
+        }
+
+        .raport-page.rap-size-extra-compact table.table-nilai thead,
+        .raport-page.rap-compact-extra table.table-nilai thead {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .table-identitas td,
+        .raport-page.rap-compact-extra .table-identitas td {
+            padding: 1px 0 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-section-box,
+        .raport-page.rap-compact-extra .rap-section-box {
+            margin-bottom: 3px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-section-title,
+        .raport-page.rap-compact-extra .rap-section-title {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            margin-bottom: 2px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-catatan-teks,
+        .raport-page.rap-compact-extra .rap-catatan-teks {
+            min-height: 18px !important;
+            height: auto !important;
+            padding: 1.5px 4px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-ttd-area,
+        .raport-page.rap-compact-extra .rap-ttd-area {
+            margin-top: 10px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-ttd-space,
+        .raport-page.rap-compact-extra .rap-ttd-space {
+            margin-top: 24px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-ttd-row2,
+        .raport-page.rap-compact-extra .rap-ttd-row2 {
+            margin-top: 8px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-kop-area .flex,
+        .raport-page.rap-compact-extra .rap-kop-area .flex {
+            padding-bottom: 2px !important;
+        }
+
+        /* 6. Mode Ultra Padat */
+        .raport-page.rap-size-ultra-compact table.table-nilai th,
+        .raport-page.rap-size-ultra-compact table.table-nilai td {
+            padding: 1px 3px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.1 !important;
+        }
+
+        .raport-page.rap-size-ultra-compact table.table-hafalan th,
+        .raport-page.rap-size-ultra-compact table.table-hafalan td {
+            padding: 0.5px 3px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.05 !important;
+        }
+
+        .raport-page.rap-size-ultra-compact table.table-nilai thead {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .table-identitas td {
+            padding: 0.5px 0 !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-section-box {
+            margin-bottom: 2px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-section-title {
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            margin-bottom: 1.5px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-catatan-teks {
+            min-height: 14px !important;
+            height: auto !important;
+            padding: 1px 3px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-ttd-area {
+            margin-top: 8px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+        }
+
+        /* Pengaturan khusus tinggi baris Tabel B. Hafalan agar ringkas */
+        table.table-hafalan th,
+        table.table-hafalan td {
+            padding: 2.5px 6px !important;
+            line-height: 1.15 !important;
+        }
+
+        table.table-identitas td {
+            border: none !important;
+            padding: 2px 0 !important;
+            font-size: 14px !important;
+        }
+
+        /* Auto-shifting & Fleksibilitas Tanda Tangan & Tabel Adaptif */
+        .rap-inner-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .rap-ttd-area {
+            page-break-inside: avoid !important;
+            break-inside: avoid !important;
+            font-size: 14px !important;
+            width: 100%;
+            margin-top: 22px;
+            transition: all 0.2s ease;
+        }
+
+        /* 1. Mode Sangat Luas */
+        .raport-page.rap-size-spacious table.table-nilai th,
+        .raport-page.rap-size-spacious table.table-nilai td {
+            padding: 8px 12px !important;
+            font-size: 14px !important;
+            line-height: 1.4 !important;
+        }
+
+        .raport-page.rap-size-spacious table.table-hafalan th,
+        .raport-page.rap-size-spacious table.table-hafalan td {
+            padding: 6.5px 9px !important;
+            font-size: 14px !important;
+            line-height: 1.35 !important;
+        }
+
+        .raport-page.rap-size-relaxed table.table-hafalan th,
+        .raport-page.rap-size-relaxed table.table-hafalan td,
+        .raport-page.rap-relaxed table.table-hafalan th,
+        .raport-page.rap-relaxed table.table-hafalan td {
+            padding: 5.5px 8px !important;
+            font-size: 14px !important;
+            line-height: 1.3 !important;
+        }
+
+        .raport-page.rap-size-normal table.table-hafalan th,
+        .raport-page.rap-size-normal table.table-hafalan td,
+        .raport-page.rap-normal table.table-hafalan th,
+        .raport-page.rap-normal table.table-hafalan td {
+            padding: 4.5px 7px !important;
+            font-size: 14px !important;
+            line-height: 1.28 !important;
+        }
+
+        .raport-page.rap-size-normal table.table-nilai thead,
+        .raport-page.rap-normal table.table-nilai thead {
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-normal .table-identitas td,
+        .raport-page.rap-normal .table-identitas td {
+            padding: 2px 0 !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-section-box,
+        .raport-page.rap-normal .rap-section-box {
+            margin-bottom: 8px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-section-title,
+        .raport-page.rap-normal .rap-section-title {
+            font-size: 14px !important;
+            margin-bottom: 4px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-catatan-teks,
+        .raport-page.rap-normal .rap-catatan-teks {
+            min-height: 36px !important;
+            height: auto !important;
+            padding: 4px 8px !important;
+            font-size: 14px !important;
+            line-height: 1.35 !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-area,
+        .raport-page.rap-normal .rap-ttd-area {
+            margin-top: 20px !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-space,
+        .raport-page.rap-normal .rap-ttd-space {
+            margin-top: 38px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-row2,
+        .raport-page.rap-normal .rap-ttd-row2 {
+            margin-top: 14px !important;
+        }
+
+        /* 4. Mode Padat / Penuh */
+        .raport-page.rap-size-compact table.table-nilai th,
+        .raport-page.rap-size-compact table.table-nilai td,
+        .raport-page.rap-compact table.table-nilai th,
+        .raport-page.rap-compact table.table-nilai td {
+            padding: 3px 6px !important;
+            font-size: 14px !important;
+            line-height: 1.25 !important;
+        }
+
+        .raport-page.rap-size-compact table.table-hafalan th,
+        .raport-page.rap-size-compact table.table-hafalan td,
+        .raport-page.rap-compact table.table-hafalan th,
+        .raport-page.rap-compact table.table-hafalan td {
+            padding: 3.5px 6px !important;
+            font-size: 14px !important;
+            line-height: 1.22 !important;
+        }
+
+        .raport-page.rap-size-compact table.table-nilai thead,
+        .raport-page.rap-compact table.table-nilai thead {
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-compact .table-identitas td,
+        .raport-page.rap-compact .table-identitas td {
+            padding: 1.5px 0 !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-section-box,
+        .raport-page.rap-compact .rap-section-box {
+            margin-bottom: 5px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-section-title,
+        .raport-page.rap-compact .rap-section-title {
+            font-size: 14px !important;
+            margin-bottom: 3px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-catatan-teks,
+        .raport-page.rap-compact .rap-catatan-teks {
+            min-height: 24px !important;
+            height: auto !important;
+            padding: 2.5px 6px !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-area,
+        .raport-page.rap-compact .rap-ttd-area {
+            margin-top: 14px !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-space,
+        .raport-page.rap-compact .rap-ttd-space {
+            margin-top: 30px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-row2,
+        .raport-page.rap-compact .rap-ttd-row2 {
+            margin-top: 10px !important;
+        }
+
+        /* 5. Mode Sangat Padat */
+        .raport-page.rap-size-extra-compact table.table-nilai th,
+        .raport-page.rap-size-extra-compact table.table-nilai td,
+        .raport-page.rap-compact-extra table.table-nilai th,
+        .raport-page.rap-compact-extra table.table-nilai td {
+            padding: 1.5px 4px !important;
+            font-size: 14px !important;
+            line-height: 1.15 !important;
+        }
+
+        .raport-page.rap-size-extra-compact table.table-hafalan th,
+        .raport-page.rap-size-extra-compact table.table-hafalan td,
+        .raport-page.rap-compact-extra table.table-hafalan th,
+        .raport-page.rap-compact-extra table.table-hafalan td {
+            padding: 2.5px 4px !important;
+            font-size: 14px !important;
+            line-height: 1.18 !important;
+        }
+        /* Pengaturan khusus tinggi baris Tabel B. Hafalan agar ringkas */
+        table.table-hafalan th,
+        table.table-hafalan td {
+            padding: 4.5px 6px !important;
+            line-height: 1.28 !important;
+        }
+        .raport-page.rap-size-spacious table.table-hafalan th,
+        .raport-page.rap-size-spacious table.table-hafalan td {
+            padding: 6.5px 10px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.35 !important;
+        }
+        .raport-page.rap-size-relaxed table.table-hafalan th,
+        .raport-page.rap-size-relaxed table.table-hafalan td,
+        .raport-page.rap-relaxed table.table-hafalan th,
+        .raport-page.rap-relaxed table.table-hafalan td {
+            padding: 5.5px 8px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.3 !important;
+        }
+        .raport-page.rap-size-normal table.table-hafalan th,
+        .raport-page.rap-size-normal table.table-hafalan td,
+        .raport-page.rap-normal table.table-hafalan th,
+        .raport-page.rap-normal table.table-hafalan td {
+            padding: 4.5px 7px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.28 !important;
+        }
+        .raport-page.rap-size-compact table.table-hafalan th,
+        .raport-page.rap-size-compact table.table-hafalan td,
+        .raport-page.rap-compact table.table-hafalan th,
+        .raport-page.rap-compact table.table-hafalan td {
+            padding: 3.5px 6px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.22 !important;
+        }
+        .raport-page.rap-size-extra-compact table.table-hafalan th,
+        .raport-page.rap-size-extra-compact table.table-hafalan td,
+        .raport-page.rap-compact-extra table.table-hafalan th,
+        .raport-page.rap-compact-extra table.table-hafalan td {
+            padding: 2.5px 4px !important;
+            font-family: Arial, Helvetica, sans-serif !important;
+            font-size: 14px !important;
+            line-height: 1.18 !important;
+        }
+        /* Pengaturan khusus tinggi baris Tabel B. Hafalan agar ringkas */
+        table.table-hafalan th,
+        table.table-hafalan td {
+            padding: 4.5px 6px !important;
+            line-height: 1.28 !important;
+        }
+        .raport-page.rap-size-spacious table.table-hafalan th,
+        .raport-page.rap-size-spacious table.table-hafalan td {
+            padding: 6.5px 10px !important;
+            font-size: 14px !important;
+            line-height: 1.35 !important;
+        }
+        .raport-page.rap-size-relaxed table.table-hafalan th,
+        .raport-page.rap-size-relaxed table.table-hafalan td,
+        .raport-page.rap-relaxed table.table-hafalan th,
+        .raport-page.rap-relaxed table.table-hafalan td {
+            padding: 5.5px 8px !important;
+            font-size: 14px !important;
+            line-height: 1.3 !important;
+        }
+        .raport-page.rap-size-normal table.table-hafalan th,
+        .raport-page.rap-size-normal table.table-hafalan td,
+        .raport-page.rap-normal table.table-hafalan th,
+        .raport-page.rap-normal table.table-hafalan td {
+            padding: 4.5px 7px !important;
+            font-size: 14px !important;
+            line-height: 1.28 !important;
+        }
+        .raport-page.rap-size-compact table.table-hafalan th,
+        .raport-page.rap-size-compact table.table-hafalan td,
+        .raport-page.rap-compact table.table-hafalan th,
+        .raport-page.rap-compact table.table-hafalan td {
+            padding: 3.5px 6px !important;
+            font-size: 14px !important;
+            line-height: 1.22 !important;
+        }
+        .raport-page.rap-size-extra-compact table.table-hafalan th,
+        .raport-page.rap-size-extra-compact table.table-hafalan td,
+        .raport-page.rap-compact-extra table.table-hafalan th,
+        .raport-page.rap-compact-extra table.table-hafalan td {
+            padding: 2.5px 4px !important;
+            font-size: 14px !important;
+            line-height: 1.18 !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .table-identitas td {
+            padding: 0.5px 0 !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-section-box {
+            margin-bottom: 2px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-section-title {
+            font-size: 14px !important;
+            margin-bottom: 1.5px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-catatan-teks {
+            min-height: 14px !important;
+            height: auto !important;
+            padding: 1px 3px !important;
+            font-size: 14px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-ttd-area {
+            margin-top: 8px !important;
+            font-size: 14px !important;
         }
 
         .raport-page.rap-size-ultra-compact .rap-ttd-space {
@@ -543,13 +2046,46 @@
             margin-top: 6px !important;
         }
 
+        /* Ruang stempel & tanda tangan khusus Kepala Sekolah agar lebih lega di semua mode */
+        .rap-ttd-row2 .rap-ttd-space {
+            margin-top: 64px !important;
+        }
+
+        .raport-page.rap-size-spacious .rap-ttd-row2 .rap-ttd-space {
+            margin-top: 72px !important;
+        }
+
+        .raport-page.rap-size-relaxed .rap-ttd-row2 .rap-ttd-space,
+        .raport-page.rap-relaxed .rap-ttd-row2 .rap-ttd-space {
+            margin-top: 66px !important;
+        }
+
+        .raport-page.rap-size-normal .rap-ttd-row2 .rap-ttd-space,
+        .raport-page.rap-normal .rap-ttd-row2 .rap-ttd-space {
+            margin-top: 60px !important;
+        }
+
+        .raport-page.rap-size-compact .rap-ttd-row2 .rap-ttd-space,
+        .raport-page.rap-compact .rap-ttd-row2 .rap-ttd-space {
+            margin-top: 52px !important;
+        }
+
+        .raport-page.rap-size-extra-compact .rap-ttd-row2 .rap-ttd-space,
+        .raport-page.rap-compact-extra .rap-ttd-row2 .rap-ttd-space {
+            margin-top: 44px !important;
+        }
+
+        .raport-page.rap-size-ultra-compact .rap-ttd-row2 .rap-ttd-space {
+            margin-top: 38px !important;
+        }
+
         .raport-page.rap-size-ultra-compact .rap-kop-area .flex {
             padding-bottom: 1px !important;
         }
 
         .raport-page.rap-size-ultra-compact .rap-logo-kop {
-            width: 50px !important;
-            height: 50px !important;
+            width: 62px !important;
+            height: 62px !important;
         }
 
         /* Jaga proporsi logo KOP agar tidak melebar/gepeng saat render PDF (html2pdf) */
@@ -566,15 +2102,25 @@
 
         /* Mode Export PDF (html2pdf) */
         .pdf-export-mode {
+            width: 210mm !important;
+            min-width: 210mm !important;
+            max-width: 210mm !important;
             gap: 0 !important;
             margin: 0 !important;
             padding: 0 !important;
+            background: #ffffff !important;
+            -webkit-font-smoothing: antialiased !important;
+            text-rendering: geometricPrecision !important;
         }
 
         .pdf-export-mode .raport-page {
+            width: 210mm !important;
+            min-width: 210mm !important;
+            max-width: 210mm !important;
             box-shadow: none !important;
             margin: 0 !important;
             border: none !important;
+            background: #ffffff !important;
             page-break-after: always !important;
             break-after: page !important;
             page-break-inside: avoid !important;
@@ -1636,8 +3182,7 @@
                         class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-[1.25rem] border border-slate-100 shadow-[0_4px_20px_rgb(0,0,0,0.03)]">
                         <div>
                             <h2 class="text-xl font-bold text-slate-800">Cetak Raport</h2>
-                            <p class="text-xs text-slate-500 mt-1">Pratinjau resmi 1 lembar A4 (Pilih Semua Siswa untuk
-                                cetak massal).</p>
+                            <p class="text-xs text-slate-500 mt-1">Pratinjau resmi raport (otomatis menjadi 2 lembar jika daftar surat hafalan banyak).</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-3">
                             <select id="select-siswa-cetak" onchange="renderRaport(this.value)"
@@ -1647,6 +3192,9 @@
                                 <option value="a4" selected>Kertas A4</option>
                                 <option value="letter">Kertas Letter</option>
                             </select>
+                            <button type="button" onclick="openPrintPreviewModal()"
+                                class="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-semibold rounded-xl flex items-center gap-2 shadow-md transition"><i
+                                    class="ph-bold ph-eye text-base"></i> Preview Print</button>
                             <button onclick="downloadRaportPDF()"
                                 class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-semibold rounded-xl flex items-center gap-2 shadow-md transition"><i
                                     class="ph-bold ph-download-simple text-base"></i> Unduh PDF</button>
@@ -1656,10 +3204,61 @@
                         </div>
                     </div>
 
+                    <!-- MODAL PREVIEW PRINT LAYAR PENUH -->
+                    <div id="modal-print-preview"
+                        class="fixed inset-0 z-[150] bg-slate-900/85 backdrop-blur-sm hidden flex flex-col">
+                        <div
+                            class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-lg">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center text-lg">
+                                    <i class="ph-bold ph-printer"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                                        <span>Preview Print Raport</span>
+                                        <span id="preview-print-page-count"
+                                            class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-600/30 text-blue-200 border border-blue-500/30">1 Halaman</span>
+                                    </h3>
+                                    <p id="preview-print-paper-info" class="text-[11px] text-slate-400">Ukuran Kertas: A4 Portrait • Siap Cetak</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <div class="flex items-center bg-slate-800 rounded-xl p-1 border border-slate-700">
+                                    <button type="button" onclick="adjustPrintPreviewZoom(-0.1)"
+                                        class="px-2.5 py-1 hover:bg-slate-700 rounded-lg text-xs font-bold text-slate-300 transition"
+                                        title="Perkecil Tampilan"><i class="ph-bold ph-magnifying-glass-minus"></i></button>
+                                    <span id="preview-print-zoom-label"
+                                        class="px-2.5 text-xs font-bold text-white min-w-[52px] text-center">85%</span>
+                                    <button type="button" onclick="adjustPrintPreviewZoom(0.1)"
+                                        class="px-2.5 py-1 hover:bg-slate-700 rounded-lg text-xs font-bold text-slate-300 transition"
+                                        title="Perbesar Tampilan"><i class="ph-bold ph-magnifying-glass-plus"></i></button>
+                                    <button type="button" onclick="resetPrintPreviewZoom()"
+                                        class="px-2 py-1 hover:bg-slate-700 rounded-lg text-[10px] font-semibold text-slate-300 transition ml-1 border-l border-slate-700 pl-2"
+                                        title="Sesuaikan Layar">Fit</button>
+                                </div>
+                                <button type="button" onclick="printFromPreviewModal()"
+                                    class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-md transition">
+                                    <i class="ph-bold ph-printer text-base"></i> Cetak Sekarang
+                                </button>
+                                <button type="button" onclick="closePrintPreviewModal()"
+                                    class="px-3.5 py-2 bg-slate-800 hover:bg-red-600 text-slate-200 hover:text-white text-xs font-bold rounded-xl flex items-center gap-1.5 border border-slate-700 transition">
+                                    <i class="ph-bold ph-x text-base"></i> Tutup
+                                </button>
+                            </div>
+                        </div>
+                        <div id="print-preview-scroll-area"
+                            class="flex-1 overflow-auto p-4 sm:p-8 flex flex-col items-center bg-slate-800/90">
+                            <div id="print-preview-stage"
+                                class="flex flex-col items-center gap-6 origin-top transition-transform duration-150">
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- KANVAS CETAK -->
                     <div
-                        class="overflow-x-auto flex justify-center py-6 bg-slate-200/50 rounded-[1.25rem] border border-slate-200">
-                        <div id="raport-pdf-area" class="w-[210mm] flex flex-col gap-6 items-center mx-auto">
+                        class="overflow-x-auto flex justify-start lg:justify-center py-6 px-4 bg-slate-200/50 rounded-[1.25rem] border border-slate-200 w-full">
+                        <div id="raport-pdf-area" class="w-[210mm] shrink-0 flex flex-col gap-6 items-center lg:mx-auto">
                             <!-- Halaman Raport akan di-generate di sini -->
                         </div>
                     </div>
@@ -1675,7 +3274,7 @@
                                     <div class="rap-kop-area">
                                         <div class="flex items-center gap-3.5 pb-1.5">
                                             <div
-                                                class="rap-logo-kop w-[62px] h-[62px] shrink-0 flex items-center justify-center text-black">
+                                                class="rap-logo-kop w-[76px] h-[76px] shrink-0 flex items-center justify-center text-black">
                                             </div>
                                             <div class="flex-1 text-center font-serif text-black">
                                                 <h2
@@ -1706,8 +3305,8 @@
                                         </div>
 
                                         <!-- BIODATA -->
-                                        <div class="grid grid-cols-2 gap-4 mb-2.5 px-[1mm] rap-section-box">
-                                            <table class="w-full table-identitas" style="font-size: 9pt !important;">
+                                        <div class="rap-biodata-area grid grid-cols-2 gap-4 mb-2.5 px-[1mm] rap-section-box" style="font-family: Arial, Helvetica, sans-serif; font-size: 16px;">
+                                            <table class="w-full table-identitas" style="font-family: Arial, Helvetica, sans-serif !important; font-size: 16px !important;">
                                                 <tr>
                                                     <td class="w-[30%] font-medium whitespace-nowrap">Nama Siswa</td>
                                                     <td class="w-3 text-center">:</td>
@@ -1725,7 +3324,7 @@
                                                 </tr>
                                             </table>
                                             <div class="flex justify-end">
-                                                <table class="w-56 table-identitas" style="font-size: 9pt !important;">
+                                                <table class="w-56 table-identitas" style="font-family: Arial, Helvetica, sans-serif !important; font-size: 16px !important;">
                                                     <tr>
                                                         <td class="w-20 font-medium whitespace-nowrap">Kelas</td>
                                                         <td class="w-3 text-center">:</td>
@@ -1746,8 +3345,8 @@
                                         </div>
 
                                         <!-- A. TAJWID -->
-                                        <div class="rap-section-box mb-2.5">
-                                            <p class="rap-section-title font-bold text-[10pt] mb-1.5">A. TAJWID &amp;
+                                        <div class="rap-nilai-section rap-section-box mb-2.5" style="font-family: Arial, Helvetica, sans-serif; font-size: 16px;">
+                                            <p class="rap-section-title font-bold mb-1.5" style="font-family: Arial, Helvetica, sans-serif !important; font-size: 16px !important;">A. TAJWID &amp;
                                                 KELANCARAN</p>
                                             <table class="w-full text-center table-nilai">
                                                 <thead class="font-bold">
@@ -1782,8 +3381,8 @@
                                         </div>
 
                                         <!-- B. HAFALAN -->
-                                        <div class="rap-section-box mb-2.5">
-                                            <p class="rap-section-title font-bold text-[10pt] mb-1.5">B. HAFALAN</p>
+                                        <div class="rap-nilai-section rap-section-box mb-2.5" style="font-family: Arial, Helvetica, sans-serif; font-size: 16px;">
+                                            <p class="rap-section-title font-bold mb-1.5" style="font-family: Arial, Helvetica, sans-serif !important; font-size: 16px !important;">B. HAFALAN</p>
                                             <table class="w-full text-center table-nilai table-hafalan">
                                                 <thead class="font-bold">
                                                     <tr>
@@ -1798,8 +3397,8 @@
                                         </div>
 
                                         <!-- C. CATATAN & KEPUTUSAN -->
-                                        <div class="rap-section-box mb-2.5">
-                                            <p class="rap-section-title font-bold text-[10pt] mb-1.5">C. CATATAN GURU
+                                        <div class="rap-nilai-section rap-section-box mb-2.5" style="font-family: Arial, Helvetica, sans-serif; font-size: 16px;">
+                                            <p class="rap-section-title font-bold mb-1.5" style="font-family: Arial, Helvetica, sans-serif !important; font-size: 16px !important;">C. CATATAN GURU
                                                 PEMBIMBING</p>
                                             <table class="w-full table-nilai">
                                                 <tbody>
@@ -1824,8 +3423,8 @@
                                 </div>
 
                                 <!-- TANDA TANGAN (3 Kolom Sejajar Baris 1 + Kepala Sekolah di Tengah Baris 2) -->
-                                <div class="rap-ttd-area w-full text-center text-[9pt]"
-                                    style="page-break-inside: avoid; break-inside: avoid;">
+                                <div class="rap-ttd-area w-full text-center"
+                                    style="page-break-inside: avoid; break-inside: avoid; font-family: Arial, Helvetica, sans-serif !important; font-size: 16px !important;">
                                     <div class="grid grid-cols-3 gap-2">
                                         <!-- Kiri: Orang Tua / Wali Santri -->
                                         <div class="flex flex-col justify-between items-center">
@@ -1862,7 +3461,7 @@
                                                 <p class="font-medium">Mengetahui,</p>
                                                 <p class="font-medium">Kepala SMP Gunung Jati</p>
                                             </div>
-                                            <p class="rap-nama-kepala font-bold mt-[42px] rap-ttd-space">-</p>
+                                            <p class="rap-nama-kepala font-bold mt-[64px] rap-ttd-space">-</p>
                                         </div>
                                     </div>
                                 </div>
@@ -4400,10 +5999,10 @@ service cloud.firestore {
         // --- 3. CETAK RAPORT ---
         function getKategoriText(pred) {
             switch (pred) {
-                case 'A': return 'Sangat Baik (Mumtaz)';
-                case 'B': return 'Baik (Jayyid Jiddan)';
-                case 'C': return 'Cukup (Jayyid)';
-                case 'D': return "Belum Kholas (Dho'if)";
+                case 'A': return 'Sangat Baik';
+                case 'B': return 'Baik';
+                case 'C': return 'Cukup';
+                case 'D': return 'Belum Kholas';
                 default: return '-';
             }
         }
@@ -4447,34 +6046,144 @@ service cloud.firestore {
             }
 
             targetList.forEach(siswa => {
-                const clone = template.content.cloneNode(true);
-                const page = clone.querySelector('.raport-page');
                 const nilai = (APP_STATE.nilai && APP_STATE.nilai[siswa.id]) || {};
+                const hafalanList = Array.isArray(nilai.hafalan) ? nilai.hafalan : [];
+                // Batas maksimal 15 nama surat di lembar 1; jika lebih dari 15 otomatis bertambah menjadi 2 lembar
+                const maxRowsSinglePage = 15;
+                const isMultiPage = hafalanList.length > maxRowsSinglePage;
 
                 const logoHtml = APP_STATE.setting?.logo
                     ? `<img src="${APP_STATE.setting.logo}" alt="Logo" style="width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain;">`
                     : DEFAULT_SVG_LOGO;
-                page.querySelector('.rap-logo-kop').innerHTML = logoHtml;
 
-                page.querySelector('.rap-tahun-ajaran').textContent = APP_STATE.setting?.tahun || '2025/2026';
-                page.querySelector('.rap-nama').textContent = siswa.nama;
-                page.querySelector('.rap-nis').textContent = siswa.nis || '-';
-                page.querySelector('.rap-nisn').textContent = siswa.nisn || '-';
-                page.querySelector('.rap-kelas').textContent = siswa.kelas;
-                page.querySelector('.rap-level').textContent = siswa.level;
-                page.querySelector('.rap-semester').textContent = APP_STATE.setting?.semester || 'Ganjil';
+                const wali = (APP_STATE.wali || []).find(w => w.kelas === siswa.kelas);
+                const namaWaliKelas = wali ? wali.nama : '( ........................................ )';
+                const namaKepala = APP_STATE.setting?.kepala || 'H. Suherman, M.Pd';
+                const guru = (APP_STATE.guru || []).find(g => g.level === siswa.level);
+                const namaGuru = guru ? guru.nama : (currentUser?.nama || '( ........................................ )');
 
-                page.querySelector('.rap-pred-makhraj').textContent = nilai.makhraj || '-';
-                page.querySelector('.rap-kat-makhraj').textContent = getKategoriText(nilai.makhraj);
-                page.querySelector('.rap-pred-hukum').textContent = nilai.hukum || '-';
-                page.querySelector('.rap-kat-hukum').textContent = getKategoriText(nilai.hukum);
-                page.querySelector('.rap-pred-lancar').textContent = nilai.lancar || '-';
-                page.querySelector('.rap-kat-lancar').textContent = getKategoriText(nilai.lancar);
+                // Helper untuk mengisi bagian Catatan, Keputusan, dan Tanda Tangan pada halaman terakhir siswa
+                const fillFooterAndSignatures = (targetPage) => {
+                    targetPage.querySelector('.rap-catatan-teks').textContent = nilai.catatan ? `"${nilai.catatan}"` : 'Teruslah istiqomah dalam membaca dan menghafal Al-Qur\'an.';
 
-                const tbodyHafalan = page.querySelector('.rap-table-hafalan-body');
-                tbodyHafalan.innerHTML = '';
-                if (Array.isArray(nilai.hafalan) && nilai.hafalan.length > 0) {
-                    nilai.hafalan.forEach((h, idx) => {
+                    const barisKeputusan = targetPage.querySelector('.rap-baris-keputusan');
+                    if (APP_STATE.setting?.semester === 'Genap' && nilai.keputusan) {
+                        barisKeputusan.classList.remove('hidden');
+                        let teksHtml = '';
+                        if (typeof nilai.keputusan === 'object' && nilai.keputusan !== null) {
+                            const levelAsal = nilai.keputusan.levelAsal || siswa.level;
+                            if (nilai.keputusan.tipe === 'Naik') {
+                                const levelTujuan = nilai.keputusan.levelTujuan || '';
+                                teksHtml = `Berdasarkan pencapaian pada Level <strong>${levelAsal}</strong>, ananda dinyatakan: Naik ke Level <strong>${levelTujuan}</strong>`;
+                            } else if (nilai.keputusan.tipe === 'Tetap') {
+                                teksHtml = `Berdasarkan pencapaian pada Level <strong>${levelAsal}</strong>, ananda dinyatakan: Tetap di Level <strong>${levelAsal}</strong>`;
+                            } else {
+                                teksHtml = `Berdasarkan pencapaian pada Level <strong>${levelAsal}</strong>, ananda dinyatakan: ${nilai.keputusan.tipe || '-'}`;
+                            }
+                        } else if (typeof nilai.keputusan === 'string') {
+                            if (nilai.keputusan === 'Naik') {
+                                teksHtml = `Berdasarkan pencapaian pada Level <strong>${siswa.level}</strong>, ananda dinyatakan: Naik ke Level Selanjutnya`;
+                            } else {
+                                teksHtml = `Berdasarkan pencapaian pada Level <strong>${siswa.level}</strong>, ananda dinyatakan: Tetap di Level <strong>${siswa.level}</strong>`;
+                            }
+                        }
+                        targetPage.querySelector('.rap-keputusan-teks').innerHTML = teksHtml;
+                    } else {
+                        barisKeputusan.classList.add('hidden');
+                    }
+
+                    targetPage.querySelector('.rap-titimangsa').textContent = APP_STATE.setting?.titimangsa || 'Tangerang, 19 Desember 2025';
+                    targetPage.querySelector('.rap-nama-walikelas').textContent = namaWaliKelas;
+                    targetPage.querySelector('.rap-nama-kepala').textContent = namaKepala;
+                    targetPage.querySelector('.rap-nama-guru').textContent = namaGuru;
+                };
+
+                // Helper untuk menentukan kelas ukuran spasi halaman
+                const applySizeClass = (targetPage, rowCount, includeFooter) => {
+                    const isGenapKeputusan = includeFooter && APP_STATE.setting?.semester === 'Genap' && Boolean(nilai.keputusan);
+                    const catatanLen = includeFooter ? (nilai.catatan || '').length : 0;
+
+                    let fullnessScore = rowCount;
+                    if (!includeFooter) fullnessScore += 3; // Kompensasi Kop & Bagian A Tajwid di Halaman 1
+                    if (isGenapKeputusan) fullnessScore += 2;
+                    if (catatanLen > 110) fullnessScore += 2;
+                    else if (catatanLen > 40) fullnessScore += 1;
+
+                    if (fullnessScore >= 12) {
+                        targetPage.classList.add('rap-size-ultra-compact');
+                    } else if (fullnessScore >= 9) {
+                        targetPage.classList.add('rap-size-extra-compact');
+                    } else if (fullnessScore >= 6) {
+                        targetPage.classList.add('rap-size-compact');
+                    } else if (fullnessScore >= 4) {
+                        targetPage.classList.add('rap-size-normal');
+                    } else if (fullnessScore >= 2) {
+                        targetPage.classList.add('rap-size-relaxed');
+                    } else {
+                        targetPage.classList.add('rap-size-spacious');
+                    }
+                };
+
+                // Helper untuk menambahkan footer Nama Siswa & Halaman di bagian paling bawah setiap lembar raport
+                const appendPageFooter = (targetPage, pageNum, totalPages) => {
+                    const footerEl = document.createElement('div');
+                    footerEl.className = 'rap-page-footer';
+                    footerEl.style.cssText = 'position: absolute; bottom: 6mm; left: 12mm; right: 12mm; font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-style: italic; text-align: right; color: #000000; border-top: 0.5px solid #cbd5e1; padding-top: 3px;';
+                    footerEl.textContent = `${siswa.nama} — Halaman ${pageNum} / ${totalPages}`;
+                    targetPage.appendChild(footerEl);
+                };
+
+                // === LEMBAR 1 ===
+                const clone1 = template.content.cloneNode(true);
+                const page1 = clone1.querySelector('.raport-page');
+
+                page1.querySelector('.rap-logo-kop').innerHTML = logoHtml;
+                page1.querySelector('.rap-tahun-ajaran').textContent = APP_STATE.setting?.tahun || '2025/2026';
+                page1.querySelector('.rap-nama').textContent = siswa.nama;
+                page1.querySelector('.rap-nis').textContent = siswa.nis || '-';
+                page1.querySelector('.rap-nisn').textContent = siswa.nisn || '-';
+                page1.querySelector('.rap-kelas').textContent = siswa.kelas;
+                page1.querySelector('.rap-level').textContent = siswa.level;
+                page1.querySelector('.rap-semester').textContent = APP_STATE.setting?.semester || 'Ganjil';
+
+                page1.querySelector('.rap-pred-makhraj').textContent = nilai.makhraj || '-';
+                page1.querySelector('.rap-kat-makhraj').textContent = getKategoriText(nilai.makhraj);
+                page1.querySelector('.rap-pred-hukum').textContent = nilai.hukum || '-';
+                page1.querySelector('.rap-kat-hukum').textContent = getKategoriText(nilai.hukum);
+                page1.querySelector('.rap-pred-lancar').textContent = nilai.lancar || '-';
+                page1.querySelector('.rap-kat-lancar').textContent = getKategoriText(nilai.lancar);
+
+                const tbodyHafalan1 = page1.querySelector('.rap-table-hafalan-body');
+                tbodyHafalan1.innerHTML = '';
+
+                if (!isMultiPage) {
+                    // MODE 1 LEMBAR (Hafalan <= 15 surat)
+                    if (hafalanList.length > 0) {
+                        hafalanList.forEach((h, idx) => {
+                            const tr = document.createElement('tr');
+                            tr.innerHTML = `
+                                <td>${idx + 1}</td>
+                                <td class="text-left font-medium">${h.nama}</td>
+                                <td class="font-bold">${h.predikat}</td>
+                                <td>${getKategoriText(h.predikat)}</td>
+                            `;
+                            tbodyHafalan1.appendChild(tr);
+                        });
+                    } else {
+                        tbodyHafalan1.innerHTML = `<tr><td colspan="4" class="italic text-slate-500 py-2">Belum ada rincian hafalan yang dicatat.</td></tr>`;
+                    }
+
+                    fillFooterAndSignatures(page1);
+                    applySizeClass(page1, hafalanList.length, true);
+                    appendPageFooter(page1, 1, 1);
+                    container.appendChild(clone1);
+                } else {
+                    // MODE 2 LEMBAR OTOMATIS (Daftar surat hafalan banyak)
+                    const splitIndex = maxRowsSinglePage;
+                    const page1Hafalan = hafalanList.slice(0, splitIndex);
+                    const page2Hafalan = hafalanList.slice(splitIndex);
+
+                    page1Hafalan.forEach((h, idx) => {
                         const tr = document.createElement('tr');
                         tr.innerHTML = `
                             <td>${idx + 1}</td>
@@ -4482,73 +6191,69 @@ service cloud.firestore {
                             <td class="font-bold">${h.predikat}</td>
                             <td>${getKategoriText(h.predikat)}</td>
                         `;
-                        tbodyHafalan.appendChild(tr);
+                        tbodyHafalan1.appendChild(tr);
                     });
-                } else {
-                    tbodyHafalan.innerHTML = `<tr><td colspan="4" class="italic text-slate-500 py-2">Belum ada rincian hafalan yang dicatat.</td></tr>`;
-                }
 
-                page.querySelector('.rap-catatan-teks').textContent = nilai.catatan ? `"${nilai.catatan}"` : 'Teruslah istiqomah dalam membaca dan menghafal Al-Qur\'an.';
+                    // Tambahkan keterangan nama & halaman di bagian paling bawah (footer) Lembar 1 dan pindahkan Catatan & TTD ke Lembar 2
+                    const sectionBoxes1 = page1.querySelectorAll('.rap-nilai-section');
+                    if (sectionBoxes1[2]) sectionBoxes1[2].remove(); // Bagian C dipindah ke Lembar 2
+                    const ttdArea1 = page1.querySelector('.rap-ttd-area');
+                    if (ttdArea1) ttdArea1.remove(); // Tanda tangan dipindah ke Lembar 2
 
-                const barisKeputusan = page.querySelector('.rap-baris-keputusan');
-                if (APP_STATE.setting?.semester === 'Genap' && nilai.keputusan) {
-                    barisKeputusan.classList.remove('hidden');
-                    let teksHtml = '';
-                    if (typeof nilai.keputusan === 'object' && nilai.keputusan !== null) {
-                        const levelAsal = nilai.keputusan.levelAsal || siswa.level;
-                        if (nilai.keputusan.tipe === 'Naik') {
-                            const levelTujuan = nilai.keputusan.levelTujuan || '';
-                            teksHtml = `Berdasarkan pencapaian pada Level <strong>${levelAsal}</strong>, ananda dinyatakan: Naik ke Level <strong>${levelTujuan}</strong>`;
-                        } else if (nilai.keputusan.tipe === 'Tetap') {
-                            teksHtml = `Berdasarkan pencapaian pada Level <strong>${levelAsal}</strong>, ananda dinyatakan: Tetap di Level <strong>${levelAsal}</strong>`;
-                        } else {
-                            teksHtml = `Berdasarkan pencapaian pada Level <strong>${levelAsal}</strong>, ananda dinyatakan: ${nilai.keputusan.tipe || '-'}`;
-                        }
-                    } else if (typeof nilai.keputusan === 'string') {
-                        if (nilai.keputusan === 'Naik') {
-                            teksHtml = `Berdasarkan pencapaian pada Level <strong>${siswa.level}</strong>, ananda dinyatakan: Naik ke Level Selanjutnya`;
-                        } else {
-                            teksHtml = `Berdasarkan pencapaian pada Level <strong>${siswa.level}</strong>, ananda dinyatakan: Tetap di Level <strong>${siswa.level}</strong>`;
-                        }
+                    applySizeClass(page1, page1Hafalan.length, false);
+                    appendPageFooter(page1, 1, 2);
+                    container.appendChild(clone1);
+
+                    // === LEMBAR 2 (LANJUTAN HAFALAN, CATATAN & TANDA TANGAN) ===
+                    const clone2 = template.content.cloneNode(true);
+                    const page2 = clone2.querySelector('.raport-page');
+
+                    // Ganti Kop Surat penuh & Judul Utama di Lembar 2 dengan Header Identitas Lanjutan yang ringkas
+                    const kop2 = page2.querySelector('.rap-kop-area');
+                    if (kop2) kop2.remove();
+
+                    const isi2 = page2.querySelector('.rap-isi-laporan');
+                    const titleBox2 = isi2.querySelector('.rap-section-box');
+                    if (titleBox2) titleBox2.remove();
+
+                    const biodata2 = page2.querySelector('.rap-biodata-area');
+                    if (biodata2) {
+                        biodata2.innerHTML = `
+                            <div class="rap-header-lanjutan col-span-2 flex justify-between items-center gap-4 border-b border-black pb-1.5 mb-1.5" style="font-family: Arial, Helvetica, sans-serif !important; font-size: 12px !important;">
+                                <div class="whitespace-nowrap"><strong>Nama Siswa:</strong> ${siswa.nama} (NIS: ${siswa.nis || '-'})</div>
+                                <div class="whitespace-nowrap"><strong>Kelas:</strong> ${siswa.kelas} | <strong>Level:</strong> ${siswa.level} | <strong>Halaman 2 / 2</strong></div>
+                            </div>
+                        `;
                     }
-                    page.querySelector('.rap-keputusan-teks').innerHTML = teksHtml;
-                } else {
-                    barisKeputusan.classList.add('hidden');
+
+                    // Hapus Bagian A. Tajwid & Kelancaran di Lembar 2
+                    const sectionBoxes2 = page2.querySelectorAll('.rap-nilai-section');
+                    if (sectionBoxes2[0]) sectionBoxes2[0].remove();
+
+                    // Ubah judul Bagian B menjadi Lanjutan
+                    if (sectionBoxes2[1]) {
+                        const titleB2 = sectionBoxes2[1].querySelector('.rap-section-title');
+                        if (titleB2) titleB2.textContent = `B. HAFALAN (Lanjutan No. ${splitIndex + 1} s.d. ${hafalanList.length})`;
+                    }
+
+                    const tbodyHafalan2 = page2.querySelector('.rap-table-hafalan-body');
+                    tbodyHafalan2.innerHTML = '';
+                    page2Hafalan.forEach((h, idx) => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${idx + splitIndex + 1}</td>
+                            <td class="text-left font-medium">${h.nama}</td>
+                            <td class="font-bold">${h.predikat}</td>
+                            <td>${getKategoriText(h.predikat)}</td>
+                        `;
+                        tbodyHafalan2.appendChild(tr);
+                    });
+
+                    fillFooterAndSignatures(page2);
+                    applySizeClass(page2, page2Hafalan.length, true);
+                    appendPageFooter(page2, 2, 2);
+                    container.appendChild(clone2);
                 }
-
-                page.querySelector('.rap-titimangsa').textContent = APP_STATE.setting?.titimangsa || 'Tangerang, 19 Desember 2025';
-
-                const wali = (APP_STATE.wali || []).find(w => w.kelas === siswa.kelas);
-                page.querySelector('.rap-nama-walikelas').textContent = wali ? wali.nama : '( ........................................ )';
-                page.querySelector('.rap-nama-kepala').textContent = APP_STATE.setting?.kepala || 'H. Suherman, M.Pd';
-
-                const guru = (APP_STATE.guru || []).find(g => g.level === siswa.level);
-                page.querySelector('.rap-nama-guru').textContent = guru ? guru.nama : (currentUser?.nama || '( ........................................ )');
-
-                const hafalanCount = Array.isArray(nilai.hafalan) ? nilai.hafalan.length : 0;
-                const isGenapKeputusan = APP_STATE.setting?.semester === 'Genap' && Boolean(nilai.keputusan);
-                const catatanLen = (nilai.catatan || '').length;
-
-                let fullnessScore = hafalanCount;
-                if (isGenapKeputusan) fullnessScore += 2;
-                if (catatanLen > 110) fullnessScore += 2;
-                else if (catatanLen > 40) fullnessScore += 1;
-
-                if (fullnessScore >= 12) {
-                    page.classList.add('rap-size-ultra-compact');
-                } else if (fullnessScore >= 9) {
-                    page.classList.add('rap-size-extra-compact');
-                } else if (fullnessScore >= 6) {
-                    page.classList.add('rap-size-compact');
-                } else if (fullnessScore >= 4) {
-                    page.classList.add('rap-size-normal');
-                } else if (fullnessScore >= 2) {
-                    page.classList.add('rap-size-relaxed');
-                } else {
-                    page.classList.add('rap-size-spacious');
-                }
-
-                container.appendChild(clone);
             });
 
             requestAnimationFrame(() => {
@@ -4634,36 +6339,150 @@ service cloud.firestore {
             refitAllRaportPages();
         });
 
+        let printPreviewZoom = 0.85;
+
+        function openPrintPreviewModal() {
+            const sourceArea = document.getElementById('raport-pdf-area');
+            const modal = document.getElementById('modal-print-preview');
+            const stage = document.getElementById('print-preview-stage');
+            const pageCountBadge = document.getElementById('preview-print-page-count');
+            const paperInfo = document.getElementById('preview-print-paper-info');
+
+            if (!sourceArea || !modal || !stage) return;
+
+            refitAllRaportPages();
+
+            const pages = sourceArea.querySelectorAll('.raport-page');
+            if (pages.length === 0) {
+                showToast("Data Kosong", "Tidak ada lembar raport untuk dipratinjau.", "error");
+                return;
+            }
+
+            stage.innerHTML = '';
+            pages.forEach((page, idx) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'flex flex-col items-center gap-2';
+
+                const label = document.createElement('div');
+                label.className = 'text-[11px] font-bold text-slate-300 bg-slate-900/80 px-3 py-1 rounded-full border border-slate-700';
+                label.textContent = `Lembar ${idx + 1} dari ${pages.length}`;
+                wrapper.appendChild(label);
+
+                const clonedPage = page.cloneNode(true);
+                clonedPage.classList.add('shadow-2xl', 'ring-1', 'ring-black/20');
+                wrapper.appendChild(clonedPage);
+
+                stage.appendChild(wrapper);
+            });
+
+            const ukuran = (document.getElementById('select-ukuran-kertas')?.value || 'a4').toUpperCase();
+            if (pageCountBadge) pageCountBadge.textContent = `${pages.length} Halaman`;
+            if (paperInfo) paperInfo.textContent = `Ukuran Kertas: ${ukuran} Portrait • Siap Cetak`;
+
+            modal.classList.remove('hidden');
+            resetPrintPreviewZoom();
+        }
+
+        function closePrintPreviewModal() {
+            const modal = document.getElementById('modal-print-preview');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function applyPrintPreviewZoom() {
+            const stage = document.getElementById('print-preview-stage');
+            const zoomLabel = document.getElementById('preview-print-zoom-label');
+            if (stage) {
+                stage.style.transform = `scale(${printPreviewZoom.toFixed(2)})`;
+            }
+            if (zoomLabel) {
+                zoomLabel.textContent = `${Math.round(printPreviewZoom * 100)}%`;
+            }
+        }
+
+        function adjustPrintPreviewZoom(delta) {
+            printPreviewZoom = Math.min(1.5, Math.max(0.4, printPreviewZoom + delta));
+            applyPrintPreviewZoom();
+        }
+
+        function resetPrintPreviewZoom() {
+            const viewportWidth = window.innerWidth || 1024;
+            if (viewportWidth < 640) {
+                printPreviewZoom = 0.45;
+            } else if (viewportWidth < 1024) {
+                printPreviewZoom = 0.7;
+            } else {
+                printPreviewZoom = 0.85;
+            }
+            applyPrintPreviewZoom();
+        }
+
+        function printFromPreviewModal() {
+            closePrintPreviewModal();
+            setTimeout(() => {
+                window.print();
+            }, 150);
+        }
+
         function downloadRaportPDF() {
             const element = document.getElementById('raport-pdf-area');
+            const scrollWrapper = element ? element.parentElement : null;
             const ukuran = document.getElementById('select-ukuran-kertas')?.value || 'a4';
+
+            // Reset posisi scroll horizontal/vertikal agar tangkapan html2canvas tidak bergeser atau terpotong
+            const prevScrollLeft = scrollWrapper ? scrollWrapper.scrollLeft : 0;
+            const prevWindowScrollX = window.scrollX || window.pageXOffset || 0;
+            const prevWindowScrollY = window.scrollY || window.pageYOffset || 0;
+            if (scrollWrapper) scrollWrapper.scrollLeft = 0;
+            window.scrollTo(0, 0);
 
             refitAllRaportPages();
             element.classList.add('pdf-export-mode');
+
+            const targetWidthPx = element.offsetWidth || 794;
 
             showLoading(true);
             const opt = {
                 margin: 0,
                 filename: `Raport_AlQuran_${Date.now()}.pdf`,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: { scale: 2, useCORS: true, logging: false, scrollY: 0 },
-                jsPDF: { unit: 'mm', format: ukuran, orientation: 'portrait' },
+                image: { type: 'png', quality: 1.0 },
+                html2canvas: {
+                    scale: 3,
+                    dpi: 300,
+                    letterRendering: true,
+                    useCORS: true,
+                    allowTaint: true,
+                    backgroundColor: '#ffffff',
+                    logging: false,
+                    scrollX: 0,
+                    scrollY: 0,
+                    x: 0,
+                    y: 0,
+                    width: targetWidthPx,
+                    windowWidth: targetWidthPx
+                },
+                jsPDF: { unit: 'mm', format: ukuran, orientation: 'portrait', compress: true },
                 pagebreak: { mode: ['css', 'legacy'] }
+            };
+
+            const restoreViewState = () => {
+                element.classList.remove('pdf-export-mode');
+                if (scrollWrapper) scrollWrapper.scrollLeft = prevScrollLeft;
+                window.scrollTo(prevWindowScrollX, prevWindowScrollY);
             };
 
             if (window.html2pdf) {
                 html2pdf().set(opt).from(element).save().then(() => {
-                    element.classList.remove('pdf-export-mode');
+                    restoreViewState();
                     showLoading(false);
-                    showToast("Berhasil", "File raport PDF berhasil dibuat (1 lembar per santri).");
+                    showToast("Berhasil", "File raport PDF berhasil diunduh utuh tanpa terpotong.");
                 }).catch(err => {
-                    element.classList.remove('pdf-export-mode');
+                    restoreViewState();
                     showLoading(false);
                     console.error("Gagal export html2pdf:", err);
                     window.print();
                 });
             } else {
-                element.classList.remove('pdf-export-mode');
+                restoreViewState();
                 showLoading(false);
                 window.print();
             }
