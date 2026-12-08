@@ -4614,22 +4614,30 @@ service cloud.firestore {
             }
             return (APP_STATE.siswa || []).filter(s => {
                 if (s.level !== currentUser.level) return false;
+                const nilaiSiswa = APP_STATE.nilai && APP_STATE.nilai[s.id];
+                const ownerGuruId = s.guruId || (nilaiSiswa && nilaiSiswa.guruId) || null;
                 // Jika santri sudah terikat ke guruId tertentu, pastikan sesuai dengan guru yang sedang login
-                if (s.guruId && currentUser.id) {
-                    return s.guruId === currentUser.id;
+                if (ownerGuruId && currentUser.id) {
+                    return ownerGuruId === currentUser.id;
+                }
+                // Jika data lama hanya menyimpan guruNama pada nilai, cocokan dengan nama guru yang login
+                if (!ownerGuruId && nilaiSiswa && nilaiSiswa.guruNama && currentUser.nama) {
+                    return nilaiSiswa.guruNama.trim().toLowerCase() === currentUser.nama.trim().toLowerCase();
                 }
                 return true;
             });
         }
 
-        function getGuruPengampuByLevel(level, guruId = null) {
+        function getGuruPengampuByLevel(level, guruId = null, guruNamaFallback = null) {
             if (guruId) {
                 const byId = (APP_STATE.guru || []).find(item => item.id === guruId);
                 if (byId) return byId.nama;
             }
+            if (guruNamaFallback) return guruNamaFallback;
             if (!level || level === 'Belum Ditentukan') return null;
-            const g = (APP_STATE.guru || []).find(item => item.level === level);
-            return g ? g.nama : null;
+            const matchingGurus = (APP_STATE.guru || []).filter(item => item.level === level);
+            if (matchingGurus.length === 1) return matchingGurus[0].nama;
+            return null;
         }
 
         // --- 1. DATA SISWA & PLOTTING ---
@@ -4718,8 +4726,11 @@ service cloud.firestore {
 
             let sources = (APP_STATE.siswa || []).filter(s => {
                 if (s.level !== currentUser.level) return true;
-                // Tampilkan juga santri di level yang sama jika dibina oleh guru lain
-                if (s.guruId && currentUser.id && s.guruId !== currentUser.id) return true;
+                const nilaiSiswa = APP_STATE.nilai && APP_STATE.nilai[s.id];
+                const ownerGuruId = s.guruId || (nilaiSiswa && nilaiSiswa.guruId) || null;
+                // Tampilkan juga santri di level yang sama jika dibina atau dinilai oleh guru lain
+                if (ownerGuruId && currentUser.id && ownerGuruId !== currentUser.id) return true;
+                if (!ownerGuruId && nilaiSiswa && nilaiSiswa.guruNama && currentUser.nama && nilaiSiswa.guruNama.trim().toLowerCase() !== currentUser.nama.trim().toLowerCase()) return true;
                 return false;
             });
             if (kelasFilter !== 'ALL') {
@@ -4735,7 +4746,8 @@ service cloud.firestore {
                 const tr = document.createElement('tr');
                 tr.className = "hover:bg-slate-50 transition";
                 const isBelum = !s.level || s.level === 'Belum Ditentukan';
-                const guruLain = !isBelum ? getGuruPengampuByLevel(s.level, s.guruId) : null;
+                const nilaiSiswa = APP_STATE.nilai && APP_STATE.nilai[s.id];
+                const guruLain = !isBelum ? getGuruPengampuByLevel(s.level, s.guruId || nilaiSiswa?.guruId, nilaiSiswa?.guruNama) : null;
                 const statusBadge = isBelum
                     ? `<span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-500">Belum Ada Level</span>`
                     : `<div class="flex flex-col items-start gap-0.5">
@@ -4782,11 +4794,16 @@ service cloud.firestore {
                 const s = (APP_STATE.siswa || []).find(item => item.id === id);
                 if (!s) return;
 
+                const nilaiSiswa = APP_STATE.nilai && APP_STATE.nilai[s.id];
+                const ownerGuruId = s.guruId || (nilaiSiswa && nilaiSiswa.guruId) || null;
                 const isSudahDiLevelLain = s.level && s.level !== "Belum Ditentukan" && s.level !== targetLevel;
-                const isDibinaGuruLain = s.level === targetLevel && s.guruId && targetGuruId && s.guruId !== targetGuruId;
+                const isDibinaGuruLain = s.level === targetLevel && (
+                    (ownerGuruId && targetGuruId && ownerGuruId !== targetGuruId) ||
+                    (!ownerGuruId && nilaiSiswa && nilaiSiswa.guruNama && currentUser.nama && nilaiSiswa.guruNama.trim().toLowerCase() !== currentUser.nama.trim().toLowerCase())
+                );
 
                 if (isSudahDiLevelLain || isDibinaGuruLain) {
-                    const namaGuru = getGuruPengampuByLevel(s.level, s.guruId);
+                    const namaGuru = getGuruPengampuByLevel(s.level, ownerGuruId, nilaiSiswa?.guruNama);
                     conflictStudents.push({ siswa: s, namaGuru });
                 } else {
                     availableStudents.push(s);
@@ -4847,16 +4864,16 @@ service cloud.firestore {
             if (!s) return;
             const finalLevel = targetLevel || (currentUser && currentUser.level);
             const targetGuruId = (currentUser && currentUser.id) ? currentUser.id : null;
-            if (!finalLevel) {
-                showToast("Gagal Memasukkan", "Level binaan guru tidak ditemukan.", "error");
-                return;
-            }
-
+            const nilaiSiswa = APP_STATE.nilai && APP_STATE.nilai[s.id];
+            const ownerGuruId = s.guruId || (nilaiSiswa && nilaiSiswa.guruId) || null;
             const isSudahDiLevelLain = s.level && s.level !== "Belum Ditentukan" && s.level !== finalLevel;
-            const isDibinaGuruLain = s.level === finalLevel && s.guruId && targetGuruId && s.guruId !== targetGuruId;
+            const isDibinaGuruLain = s.level === finalLevel && (
+                (ownerGuruId && targetGuruId && ownerGuruId !== targetGuruId) ||
+                (!ownerGuruId && nilaiSiswa && nilaiSiswa.guruNama && currentUser?.nama && nilaiSiswa.guruNama.trim().toLowerCase() !== currentUser.nama.trim().toLowerCase())
+            );
 
             if (isSudahDiLevelLain || isDibinaGuruLain) {
-                const namaGuru = getGuruPengampuByLevel(s.level, s.guruId);
+                const namaGuru = getGuruPengampuByLevel(s.level, ownerGuruId, nilaiSiswa?.guruNama);
                 const ketGuru = namaGuru ? ` oleh ${namaGuru}` : '';
                 const pesanNotif = `Santri ${s.nama} (Kelas ${s.kelas}) sudah dibina pada Level ${s.level}${ketGuru}.`;
 
@@ -5826,7 +5843,7 @@ service cloud.firestore {
 
             list.forEach((s, idx) => {
                 const nilai = (APP_STATE.nilai && APP_STATE.nilai[s.id]) || null;
-                const guruNama = (nilai && nilai.guruNama) || getGuruPengampuByLevel(s.level, s.guruId || nilai?.guruId);
+                const guruNama = getGuruPengampuByLevel(s.level, s.guruId || nilai?.guruId, nilai?.guruNama);
                 const isBelumLevel = !s.level || s.level === 'Belum Ditentukan';
 
                 let hafalanHtml = '<span class="text-slate-400 italic text-[11px]">Belum ada hafalan</span>';
@@ -5925,7 +5942,7 @@ service cloud.firestore {
             let rowsXml = '';
             list.forEach((s, idx) => {
                 const n = (APP_STATE.nilai && APP_STATE.nilai[s.id]) || {};
-                const guruNama = n.guruNama || getGuruPengampuByLevel(s.level, s.guruId || n.guruId) || '-';
+                const guruNama = getGuruPengampuByLevel(s.level, s.guruId || n.guruId, n.guruNama) || '-';
                 const hafalanStr = (Array.isArray(n.hafalan) && n.hafalan.length > 0)
                     ? n.hafalan.map(h => `${h.nama} (${h.predikat})`).join(', ')
                     : '-';
@@ -6105,14 +6122,10 @@ service cloud.firestore {
                 const wali = (APP_STATE.wali || []).find(w => w.kelas === siswa.kelas);
                 const namaWaliKelas = wali ? wali.nama : '( ........................................ )';
                 const namaKepala = APP_STATE.setting?.kepala || 'H. Suherman, M.Pd';
-                const guruById = (siswa.guruId || nilai.guruId)
-                    ? (APP_STATE.guru || []).find(g => g.id === (siswa.guruId || nilai.guruId))
-                    : null;
-                const guru = guruById || (APP_STATE.guru || []).find(g => g.level === siswa.level);
+                const resolvedGuruNama = getGuruPengampuByLevel(siswa.level, siswa.guruId || nilai.guruId, nilai.guruNama);
                 const namaGuru = (currentUser?.role === 'guru' ? currentUser.nama : null)
-                    || (guruById ? guruById.nama : null)
-                    || nilai.guruNama
-                    || (guru ? guru.nama : '( ........................................ )');
+                    || resolvedGuruNama
+                    || '( ........................................ )';
 
                 const fillFooterAndSignatures = (targetPage) => {
                     targetPage.querySelector('.rap-catatan-teks').textContent = nilai.catatan || 'Tetap semangat dalam mempelajari dan menghafal Al-Qur\'an.';
@@ -6146,7 +6159,9 @@ service cloud.firestore {
                     targetPage.querySelector('.rap-titimangsa').textContent = APP_STATE.setting?.titimangsa || 'Tangerang, 19 Desember 2025';
                     targetPage.querySelector('.rap-nama-walikelas').textContent = namaWaliKelas;
                     targetPage.querySelector('.rap-nama-kepala').textContent = namaKepala;
-                    targetPage.querySelector('.rap-nama-guru').textContent = namaGuru;
+                    targetPage.querySelectorAll('.rap-nama-guru').forEach(el => {
+                        el.textContent = namaGuru;
+                    });
                 };
 
                 // Helper untuk menentukan kelas ukuran spasi halaman
