@@ -2537,8 +2537,11 @@
                                             <select id="siswa-level"
                                                 class="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-emerald-500 outline-none font-medium">
                                                 <option value="Belum Ditentukan" selected>Belum Ditentukan</option>
-                                                <option value="Iqra'">Iqra'</option>
-                                                <option value="Al-Qur'an">Al-Qur'an</option>
+                                                <option value="Iqra' A">Iqra' A</option>
+                                                <option value="Iqra' B">Iqra' B</option>
+                                                <option value="Iqra' C">Iqra' C</option>
+                                                <option value="Al-Qur'an A">Al-Qur'an A</option>
+                                                <option value="Al-Qur'an B">Al-Qur'an B</option>
                                                 <option value="Tahfidz A">Tahfidz A</option>
                                                 <option value="Tahfidz B">Tahfidz B</option>
                                             </select>
@@ -2575,8 +2578,11 @@
                                             class="px-2.5 py-1.5 text-xs font-semibold border border-slate-200 rounded-lg outline-none bg-slate-50 focus:bg-white text-slate-700">
                                             <option value="ALL">Semua Level</option>
                                             <option value="Belum Ditentukan">Belum Diplot</option>
-                                            <option value="Iqra'">Iqra'</option>
-                                            <option value="Al-Qur'an">Al-Qur'an</option>
+                                            <option value="Iqra' A">Iqra' A</option>
+                                            <option value="Iqra' B">Iqra' B</option>
+                                            <option value="Iqra' C">Iqra' C</option>
+                                            <option value="Al-Qur'an A">Al-Qur'an A</option>
+                                            <option value="Al-Qur'an B">Al-Qur'an B</option>
                                             <option value="Tahfidz A">Tahfidz A</option>
                                             <option value="Tahfidz B">Tahfidz B</option>
                                         </select>
@@ -3022,8 +3028,11 @@
                                                     <select id="select-level-tujuan"
                                                         onchange="document.getElementById('radio-keputusan-naik').checked = true"
                                                         class="px-3 py-1.5 text-xs font-bold border border-emerald-300 rounded-lg outline-none focus:ring-2 focus:ring-emerald-500 bg-emerald-50/50 text-emerald-900">
-                                                        <option value="Iqra'">Iqra'</option>
-                                                        <option value="Al-Qur'an">Al-Qur'an</option>
+                                                        <option value="Iqra' A">Iqra' A</option>
+                                                        <option value="Iqra' B">Iqra' B</option>
+                                                        <option value="Iqra' C">Iqra' C</option>
+                                                        <option value="Al-Qur'an A">Al-Qur'an A</option>
+                                                        <option value="Al-Qur'an B">Al-Qur'an B</option>
                                                         <option value="Tahfidz A">Tahfidz A</option>
                                                         <option value="Tahfidz B">Tahfidz B</option>
                                                         <option value="Khotam / Lulus">Khotam / Lulus Ujian Akhir
@@ -3140,8 +3149,11 @@
                                     class="px-3 py-1.5 text-xs font-bold border border-slate-200 rounded-lg outline-none bg-white text-slate-700 focus:ring-2 focus:ring-emerald-500">
                                     <option value="ALL">Semua Level</option>
                                     <option value="Belum Ditentukan">Belum Diplot</option>
-                                    <option value="Iqra'">Iqra'</option>
-                                    <option value="Al-Qur'an">Al-Qur'an</option>
+                                    <option value="Iqra' A">Iqra' A</option>
+                                    <option value="Iqra' B">Iqra' B</option>
+                                    <option value="Iqra' C">Iqra' C</option>
+                                    <option value="Al-Qur'an A">Al-Qur'an A</option>
+                                    <option value="Al-Qur'an B">Al-Qur'an B</option>
                                     <option value="Tahfidz A">Tahfidz A</option>
                                     <option value="Tahfidz B">Tahfidz B</option>
                                 </select>
@@ -3497,8 +3509,11 @@
                                 <select id="guru-level"
                                     class="w-full px-3.5 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none">
                                     <option value="Semua">Semua Level</option>
-                                    <option value="Iqra'">Iqra'</option>
-                                    <option value="Al-Qur'an">Al-Qur'an</option>
+                                    <option value="Iqra' A">Iqra' A</option>
+                                    <option value="Iqra' B">Iqra' B</option>
+                                    <option value="Iqra' C">Iqra' C</option>
+                                    <option value="Al-Qur'an A">Al-Qur'an A</option>
+                                    <option value="Al-Qur'an B">Al-Qur'an B</option>
                                     <option value="Tahfidz A">Tahfidz A</option>
                                     <option value="Tahfidz B">Tahfidz B</option>
                                 </select>
@@ -5551,9 +5566,15 @@ service cloud.firestore {
 
             const selectLevelTujuan = document.getElementById('select-level-tujuan');
             if (selectLevelTujuan) {
-                if (levelSiswa === "Iqra'") {
-                    selectLevelTujuan.value = "Al-Qur'an";
-                } else if (levelSiswa === "Al-Qur'an") {
+                if (levelSiswa === "Iqra' A") {
+                    selectLevelTujuan.value = "Iqra' B";
+                } else if (levelSiswa === "Iqra' B") {
+                    selectLevelTujuan.value = "Iqra' C";
+                } else if (levelSiswa === "Iqra' C" || levelSiswa === "Iqra'") {
+                    selectLevelTujuan.value = "Al-Qur'an A";
+                } else if (levelSiswa === "Al-Qur'an A") {
+                    selectLevelTujuan.value = "Al-Qur'an B";
+                } else if (levelSiswa === "Al-Qur'an B" || levelSiswa === "Al-Qur'an") {
                     selectLevelTujuan.value = "Tahfidz A";
                 } else if (levelSiswa === "Tahfidz A") {
                     selectLevelTujuan.value = "Tahfidz B";
@@ -6848,15 +6869,16 @@ service cloud.firestore {
                         if (!APP_STATE.nilai) APP_STATE.nilai = {};
 
                         saveDatabase(false);
+                        applyCustomGuruLevels(true);
                         renderLogo();
                         renderLoginBg();
-
                         if (currentUser) {
-                            if (!document.getElementById('sec-dashboard').classList.contains('hidden')) updateDashboard();
-                            if (!document.getElementById('sec-data-siswa').classList.contains('hidden')) renderTableSiswa();
-                            if (!document.getElementById('sec-rekap-nilai').classList.contains('hidden')) renderTableRekapNilai();
-                            if (!document.getElementById('sec-data-guru').classList.contains('hidden')) renderTableGuru();
-                            if (!document.getElementById('sec-data-wali-kelas').classList.contains('hidden')) renderTableWali();
+                            const currentPage = localStorage.getItem(SESSION_PAGE_KEY) || 'dashboard';
+                            if (currentPage === 'dashboard') updateDashboard();
+                            else if (currentPage === 'data-siswa') renderTableSiswa();
+                            else if (currentPage === 'rekap-nilai') renderTableRekapNilai();
+                            else if (currentPage === 'data-guru') renderTableGuru();
+                            else if (currentPage === 'data-wali-kelas') renderTableWali();
                         }
                         fbSyncingFromCloud = false;
                     }
@@ -7132,48 +7154,89 @@ service cloud.firestore {
             document.body.appendChild(dlAnchor);
             dlAnchor.click();
             document.body.removeChild(dlAnchor);
-            showToast("Backup Selesai", "File cadangan JSON berhasil diunduh.");
+            showToast("Backup Berhasil", "File cadangan JSON berhasil diunduh.");
         }
 
         function handleRestoreData(e) {
             const file = e.target.files[0];
             if (!file) return;
-
-            showConfirm("Restore Database", "Semua data saat ini akan ditimpa oleh data dari file backup. Lanjutkan?", () => {
-                const reader = new FileReader();
-                reader.onload = function (evt) {
-                    try {
-                        const parsed = JSON.parse(evt.target.result);
-                        if (parsed && parsed.siswa && parsed.guru) {
-                            APP_STATE = parsed;
-                            saveDatabase();
-                            renderLogo();
-                            showToast("Restore Berhasil", "Database berhasil dipulihkan.");
-                            setTimeout(() => location.reload(), 1000);
-                        } else {
-                            showToast("Format Salah", "File backup tidak valid.", "error");
-                        }
-                    } catch (err) {
-                        showToast("Error", "Gagal membaca file JSON.", "error");
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+                try {
+                    const parsed = JSON.parse(evt.target.result);
+                    if (!parsed || typeof parsed !== 'object') {
+                        throw new Error("Format JSON tidak valid.");
                     }
-                };
-                reader.readAsText(file);
-            });
+                    showConfirm("Restore Database", "Semua data saat ini akan diganti dengan data dari file backup. Lanjutkan?", () => {
+                        APP_STATE = { ...DEFAULT_STATE, ...parsed };
+                        saveDatabase();
+                        applyCustomGuruLevels(true);
+                        renderLogo();
+                        renderLoginBg();
+                        updateDashboard();
+                        showToast("Restore Berhasil", "Database berhasil dipulihkan dari file backup.");
+                    });
+                } catch (err) {
+                    showToast("Gagal Restore", "File backup JSON tidak valid atau rusak.", "error");
+                }
+                e.target.value = '';
+            };
+            reader.readAsText(file);
         }
 
         function handleResetDatabase() {
-            showConfirm("Kosongkan Database", "Peringatan: Seluruh data siswa dan nilai akan dihapus secara permanen. Pastikan Anda telah mengunduh Backup!", () => {
-                APP_STATE.siswa = [];
-                APP_STATE.nilai = {};
+            showConfirm("Kosongkan Semua Data", "PERINGATAN: Semua data siswa, nilai, guru, dan wali kelas akan dihapus permanen! Yakin ingin melanjutkan?", () => {
+                APP_STATE = JSON.parse(JSON.stringify(DEFAULT_STATE));
                 saveDatabase();
+                renderLogo();
+                renderLoginBg();
                 updateDashboard();
-                showToast("Database Kosong", "Semua data siswa dan nilai telah dibersihkan.");
+                showToast("Reset Selesai", "Seluruh data telah dikembalikan ke pengaturan awal.");
             });
+        }
+
+        // Penyesuaian otomatis level binaan masing-masing guru pembimbing agar tidak tertukar
+        function applyCustomGuruLevels(syncCloud = true) {
+            if (!Array.isArray(APP_STATE.guru)) return;
+            const customLevelRules = [
+                { match: 'siti nuraliyah', level: "Al-Qur'an A" },
+                { match: 'yulia aisiyah', level: "Al-Qur'an B" },
+                { match: 'duroh hikmatul hilmi', level: "Iqra' A" },
+                { match: 'aan yuningsih', level: "Iqra' B" },
+                { match: 'namira', level: "Iqra' C" }
+            ];
+
+            let changed = false;
+            APP_STATE.guru.forEach(g => {
+                const namaLow = (g.nama || '').toLowerCase();
+                const rule = customLevelRules.find(r => namaLow.includes(r.match));
+                if (rule && g.level !== rule.level) {
+                    const oldLevel = g.level;
+                    g.level = rule.level;
+                    changed = true;
+                    // Ikut perbarui level santri yang sudah dibina/dinilai oleh guru ini
+                    (APP_STATE.siswa || []).forEach(s => {
+                        const nilaiSiswa = APP_STATE.nilai && APP_STATE.nilai[s.id];
+                        const isOwnedByGuru = (s.guruId && s.guruId === g.id)
+                            || (nilaiSiswa && nilaiSiswa.guruId === g.id)
+                            || (nilaiSiswa && nilaiSiswa.guruNama && nilaiSiswa.guruNama.trim().toLowerCase() === (g.nama || '').trim().toLowerCase());
+                        if (isOwnedByGuru && (s.level === oldLevel || s.level === "Iqra'" || s.level === "Al-Qur'an")) {
+                            s.level = rule.level;
+                            s.guruId = g.id;
+                        }
+                    });
+                }
+            });
+
+            if (changed) {
+                saveDatabase(syncCloud);
+            }
         }
 
         // --- INISIALISASI SAAT HALAMAN DIMUAT ---
         window.addEventListener('DOMContentLoaded', () => {
             loadDatabase();
+            applyCustomGuruLevels(false);
             renderLogo();
             renderLoginBg();
 
